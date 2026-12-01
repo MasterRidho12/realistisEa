@@ -124,7 +124,7 @@ export const EaCard = ({ product, onOpenBacktest }) => {
           className="w-full flex items-center justify-center gap-2 bg-[#0B241A] hover:bg-[#10B981]/20 text-[#10B981] hover:text-emerald-300 border border-[#10B981]/40 hover:border-[#10B981] font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-all duration-200 shadow-[0_0_12px_rgba(16,185,129,0.15)] mb-3 group/mql"
         >
           <Activity className="w-4 h-4 text-[#10B981] group-hover/mql:animate-pulse" />
-          <span>Live Signal MQL5</span>
+          <span>Portofolio MQL5</span>
           <ExternalLink className="w-3.5 h-3.5 opacity-70 ml-0.5" />
         </a>
       )}

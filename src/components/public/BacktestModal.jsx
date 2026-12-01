@@ -98,7 +98,7 @@ export const BacktestModal = ({ product, isOpen, onClose }) => {
                   </div>
                   <div>
                     <h5 className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
-                      <span>Live Signal Trading Terverifikasi di MQL5</span>
+                      <span>Portofolio Trading Terverifikasi di MQL5</span>
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                     </h5>
                     <p className="text-[11px] text-gray-400">
@@ -112,7 +112,7 @@ export const BacktestModal = ({ product, isOpen, onClose }) => {
                   rel="noopener noreferrer"
                   className="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-[#10B981] hover:bg-[#059669] text-[#06100C] font-extrabold text-xs px-4 py-2 rounded-full transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)] cursor-pointer"
                 >
-                  <span>Buka Sinyal MQL5</span>
+                  <span>Buka Portofolio MQL5</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -259,7 +259,7 @@ export const BacktestModal = ({ product, isOpen, onClose }) => {
                   className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-[#081410] hover:bg-[#13271F] text-emerald-400 hover:text-emerald-300 border border-[#10B981]/40 hover:border-[#10B981] font-bold text-xs px-4 py-2 rounded-full transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)] cursor-pointer"
                 >
                   <Activity className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Sinyal MQL5</span>
+                  <span>Portofolio MQL5</span>
                   <ExternalLink className="w-3 h-3 opacity-70" />
                 </a>
               )}
