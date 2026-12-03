@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v5';
+const STORAGE_KEY = 'realistisea_data_v6';
 
 // ─── Default / Seed Data ────────────────────────────────────────────────────
 export const DEFAULT_PRODUCTS = [
@@ -131,10 +131,8 @@ export const DEFAULT_PRODUCTS = [
       winRate: '79.44%',
       totalTrades: '462 trades',
       modelingQuality: '100% Real Ticks (MT5 Strategy Tester)',
-      pageCount: 46,
       reportTitle: 'Strategy Tester Report Resmi — RD5 GOLD',
       modelingSubtitle: '100% Real Ticks • 167.628.735 Ticks',
-      reportPdf: '/reports/RD5_GOLD_Risk_5-6_Modal_1000.pdf',
       notes: 'EA RD5 GOLD diuji pada pair XAUUSD.sv timeframe H1 dengan kualitas data 100% Real Ticks (167.628.735 ticks) periode 2025-2026 dalam 2 variasi risk & modal: Risk 5%-6% (Modal $1,000) dan Risk 13%-14% (Modal $300).',
       reports: [
         {
@@ -158,11 +156,9 @@ export const DEFAULT_PRODUCTS = [
           totalTrades: '462 trades',
           modelingQuality: '100% Real Ticks (MT5)',
           lotSetting: 'Auto-Compounding (Risk 5%-6%)',
-          pageCount: 46,
           reportTitle: 'Strategy Tester Report — Risk 5%-6% (Modal $1,000)',
           modelingSubtitle: '100% Real Ticks • Leverage 1:100',
           backtestImage: '/images/backtest-rd5-gold-5-6.png',
-          reportPdf: '/reports/RD5_GOLD_Risk_5-6_Modal_1000.pdf',
           notes: 'Pengujian 100% Real Ticks (167.628.735 ticks) pada pair XAUUSD.sv H1 periode 01.01.2025 – 30.11.2026 dengan profil risiko moderat Risk 5%-6% dan modal awal $1,000. Menghasilkan net profit $246,365.67 dengan Profit Factor 2.34, Sharpe Ratio 7.41, dan Win Rate 79.44%.',
         },
         {
@@ -186,11 +182,9 @@ export const DEFAULT_PRODUCTS = [
           totalTrades: '462 trades',
           modelingQuality: '100% Real Ticks (MT5)',
           lotSetting: 'Auto-Compounding (Risk 13%-14%)',
-          pageCount: 46,
           reportTitle: 'Strategy Tester Report — Risk 13%-14% (Modal $300)',
           modelingSubtitle: '100% Real Ticks • Leverage 1:100',
           backtestImage: '/images/backtest-rd5-gold-13-14.png',
-          reportPdf: '/reports/RD5_GOLD_Risk_13-14_Modal_300.pdf',
           notes: 'Pengujian 100% Real Ticks (167.628.735 ticks) pada pair XAUUSD.sv H1 periode 01.01.2025 – 30.11.2026 dengan profil risiko agresif Risk 13%-14% dan modal awal $300. Menghasilkan net profit $2,602,226.72 dengan Profit Factor 2.56, Recovery Factor 10.04, dan Win Rate 79.44%.',
         },
       ],
@@ -204,10 +198,8 @@ export const DEFAULT_PRODUCTS = [
       winRate: '79.44%',
       totalTrades: '462 trades',
       modelingQuality: '100% Real Ticks (MT5 Strategy Tester)',
-      pageCount: 46,
       reportTitle: 'Strategy Tester Report Resmi — RD5 GOLD',
       modelingSubtitle: '100% Real Ticks • 167.628.735 Ticks',
-      reportPdf: '/reports/RD5_GOLD_Risk_5-6_Modal_1000.pdf',
       notes: 'EA RD5 GOLD diuji pada pair XAUUSD.sv timeframe H1 dengan kualitas data 100% Real Ticks (167.628.735 ticks) periode 2025-2026 dalam 2 variasi risk & modal: Risk 5%-6% (Modal $1,000) dan Risk 13%-14% (Modal $300).',
       reports: [
         {
@@ -231,11 +223,9 @@ export const DEFAULT_PRODUCTS = [
           totalTrades: '462 trades',
           modelingQuality: '100% Real Ticks (MT5)',
           lotSetting: 'Auto-Compounding (Risk 5%-6%)',
-          pageCount: 46,
           reportTitle: 'Strategy Tester Report — Risk 5%-6% (Modal $1,000)',
           modelingSubtitle: '100% Real Ticks • Leverage 1:100',
           backtestImage: '/images/backtest-rd5-gold-5-6.png',
-          reportPdf: '/reports/RD5_GOLD_Risk_5-6_Modal_1000.pdf',
           notes: 'Pengujian 100% Real Ticks (167.628.735 ticks) pada pair XAUUSD.sv H1 periode 01.01.2025 – 30.11.2026 dengan profil risiko moderat Risk 5%-6% dan modal awal $1,000. Menghasilkan net profit $246,365.67 dengan Profit Factor 2.34, Sharpe Ratio 7.41, dan Win Rate 79.44%.',
         },
         {
@@ -259,11 +249,9 @@ export const DEFAULT_PRODUCTS = [
           totalTrades: '462 trades',
           modelingQuality: '100% Real Ticks (MT5)',
           lotSetting: 'Auto-Compounding (Risk 13%-14%)',
-          pageCount: 46,
           reportTitle: 'Strategy Tester Report — Risk 13%-14% (Modal $300)',
           modelingSubtitle: '100% Real Ticks • Leverage 1:100',
           backtestImage: '/images/backtest-rd5-gold-13-14.png',
-          reportPdf: '/reports/RD5_GOLD_Risk_13-14_Modal_300.pdf',
           notes: 'Pengujian 100% Real Ticks (167.628.735 ticks) pada pair XAUUSD.sv H1 periode 01.01.2025 – 30.11.2026 dengan profil risiko agresif Risk 13%-14% dan modal awal $300. Menghasilkan net profit $2,602,226.72 dengan Profit Factor 2.56, Recovery Factor 10.04, dan Win Rate 79.44%.',
         },
       ],

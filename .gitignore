@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+
+# Local edited PDFs (not served in public catalog)
+edited-pdfs/

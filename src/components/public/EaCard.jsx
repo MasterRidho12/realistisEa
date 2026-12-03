@@ -8,6 +8,7 @@ export const EaCard = ({ product, onOpenBacktest }) => {
     product.comingSoon || (product.badgeText || '').toLowerCase().includes('coming soon')
   );
   const reports = product.backtestDetails?.reports || product.backtest_details?.reports || [];
+  const hasAnyPdf = reports.some((r) => Boolean(r.reportPdf));
 
   const handleSewaClick = () => {
     trackWaClick(product.name);
@@ -115,13 +116,17 @@ export const EaCard = ({ product, onOpenBacktest }) => {
           ))}
         </div>
 
-        {/* Multi-PDF Backtest Reports directly visible in catalog card */}
+        {/* Multi-Report Backtest Variations directly visible in catalog card */}
         {reports.length > 0 && (
           <div className="mb-5 p-3 rounded-xl bg-[#081410] border border-[#1E382E] space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                <FileText className="w-3.5 h-3.5" />
-                <span>PDF Hasil Backtest ({reports.length} Variasi Risk & Modal)</span>
+                {hasAnyPdf ? <FileText className="w-3.5 h-3.5" /> : <BarChart3 className="w-3.5 h-3.5" />}
+                <span>
+                  {hasAnyPdf
+                    ? `PDF Hasil Backtest (${reports.length} Variasi Risk & Modal)`
+                    : `Hasil Backtest (${reports.length} Variasi Risk & Modal)`}
+                </span>
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -140,7 +145,7 @@ export const EaCard = ({ product, onOpenBacktest }) => {
                           {rep.shortLabel || rep.label}
                         </span>
                         <span className="text-[10px] font-semibold text-gray-400">
-                          {rep.pageCount ? `${rep.pageCount} Hal` : 'PDF'}
+                          {pdfHref ? (rep.pageCount ? `${rep.pageCount} Hal` : 'PDF') : (rep.profitFactor ? `PF ${rep.profitFactor}` : 'Verified')}
                         </span>
                       </div>
                       <div className="text-[11px] text-gray-300 leading-snug">
@@ -164,9 +169,9 @@ export const EaCard = ({ product, onOpenBacktest }) => {
                       <button
                         type="button"
                         onClick={() => onOpenBacktest(product, idx)}
-                        className="px-2.5 py-1.5 rounded-lg bg-[#081410] hover:bg-[#13271F] border border-[#1E382E] text-gray-300 hover:text-white text-[11px] font-semibold transition-colors cursor-pointer"
+                        className={`${pdfHref ? '' : 'w-full '}px-2.5 py-1.5 rounded-lg bg-[#081410] hover:bg-[#13271F] border border-[#1E382E] text-gray-300 hover:text-white text-[11px] font-semibold transition-colors cursor-pointer`}
                       >
-                        Detail
+                        {pdfHref ? 'Detail' : 'Lihat Detail Backtest'}
                       </button>
                     </div>
                   </div>

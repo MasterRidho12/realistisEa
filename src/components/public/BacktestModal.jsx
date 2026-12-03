@@ -80,11 +80,15 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
           {/* Modal Body */}
           <div className="flex-1 p-5 sm:p-6 space-y-6 overflow-y-auto">
             
-            {/* Multi-Report Variant Switcher (if product has multiple PDF backtests) */}
+            {/* Multi-Report Variant Switcher */}
             {reports.length > 1 && (
               <div className="p-3 rounded-xl bg-[#081410] border border-[#1E382E] space-y-2">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
-                  Pilih Variasi Risk & Modal ({reports.length} Laporan PDF Resmi)
+                  Pilih Variasi Risk & Modal (
+                  {reports.some((r) => Boolean(r.reportPdf))
+                    ? `${reports.length} Laporan PDF Resmi`
+                    : `${reports.length} Profil Backtest`}
+                  )
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {reports.map((rep, idx) => {
@@ -105,7 +109,9 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
                             {rep.label}
                           </span>
                           <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#081410] border border-[#1E382E] text-amber-400 font-bold">
-                            {rep.pageCount || 46} Hal PDF
+                            {rep.reportPdf
+                              ? `${rep.pageCount || 46} Hal PDF`
+                              : (rep.profitFactor ? `PF ${rep.profitFactor}` : 'Verified')}
                           </span>
                         </div>
                         <div className="text-[11px] text-gray-400">
