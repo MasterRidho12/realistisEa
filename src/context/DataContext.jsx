@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v7';
+const STORAGE_KEY = 'realistisea_data_v8';
 
 // ─── Default / Seed Data ────────────────────────────────────────────────────
 export const DEFAULT_PRODUCTS = [
@@ -117,37 +117,13 @@ export const DEFAULT_PRODUCTS = [
       'RD5 Gold Strategy (XAUUSD H1)',
       'Mendukung Modal Mulai $300',
       'Auto-Compounding Lot Management',
-      'Backtest 100% Real Ticks (2025-2026)',
+      'Eksekusi Presisi TF H1 (XAUUSD)',
     ],
     image: '/images/ea-rd5-gold.png',
-    backtest_image: '/images/backtest-rd5-gold-5-6.png',
-    backtestImage: '/images/backtest-rd5-gold-5-6.png',
-    backtest_details: {
-      period: '01.01.2025 - 30.11.2026 (H1)',
-      initialDeposit: '$1,000.00',
-      netProfit: '$246,365.67',
-      profitFactor: '2.34',
-      maxDrawdown: '13.42% ($32,891.78)',
-      winRate: '79.44%',
-      totalTrades: '462 trades',
-      modelingQuality: '100% Real Ticks (MT5 Strategy Tester)',
-      reportTitle: 'Strategy Tester Report Resmi — RD5 GOLD',
-      modelingSubtitle: '100% Real Ticks • 167.628.735 Ticks',
-      notes: 'EA RD5 GOLD diuji pada pair XAUUSD.sv timeframe H1 dengan kualitas data 100% Real Ticks (167.628.735 ticks) periode 01.01.2025 - 30.11.2026 menggunakan manajemen risiko terkontrol dan auto-compounding lot.',
-    },
-    backtestDetails: {
-      period: '01.01.2025 - 30.11.2026 (H1)',
-      initialDeposit: '$1,000.00',
-      netProfit: '$246,365.67',
-      profitFactor: '2.34',
-      maxDrawdown: '13.42% ($32,891.78)',
-      winRate: '79.44%',
-      totalTrades: '462 trades',
-      modelingQuality: '100% Real Ticks (MT5 Strategy Tester)',
-      reportTitle: 'Strategy Tester Report Resmi — RD5 GOLD',
-      modelingSubtitle: '100% Real Ticks • 167.628.735 Ticks',
-      notes: 'EA RD5 GOLD diuji pada pair XAUUSD.sv timeframe H1 dengan kualitas data 100% Real Ticks (167.628.735 ticks) periode 01.01.2025 - 30.11.2026 menggunakan manajemen risiko terkontrol dan auto-compounding lot.',
-    },
+    backtest_image: '',
+    backtestImage: '',
+    backtest_details: null,
+    backtestDetails: null,
     active: true,
   },
   {
