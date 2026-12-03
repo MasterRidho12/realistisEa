@@ -9,11 +9,19 @@ export const KatalogSection = () => {
   const [selectedCategory, setSelectedCategory] = useState('Semua');
   const [selectedProductForBacktest, setSelectedProductForBacktest] = useState(null);
 
-  // Active products only
-  const activeProducts = products.filter(p => p.active !== false);
+  // Active products ordered with available EAs before Coming Soon items
+  const activeProducts = products
+    .filter(p => p.active !== false)
+    .sort((a, b) => {
+      const aSoon = Boolean(a.comingSoon || (a.badgeText || '').toLowerCase().includes('coming soon'));
+      const bSoon = Boolean(b.comingSoon || (b.badgeText || '').toLowerCase().includes('coming soon'));
+      return Number(aSoon) - Number(bSoon);
+    });
 
   // Categories list
-  const categories = ['Semua', 'Breakout', 'Trend Following'];
+  const categories = ['Semua', 'Breakout', 'Gold AI', 'Trend Following'];
+
+  const [selectedReportIndex, setSelectedReportIndex] = useState(0);
 
   const filteredProducts = selectedCategory === 'Semua'
     ? activeProducts
@@ -69,7 +77,10 @@ export const KatalogSection = () => {
               <EaCard
                 key={product.id}
                 product={product}
-                onOpenBacktest={(prod) => setSelectedProductForBacktest(prod)}
+                onOpenBacktest={(prod, reportIdx = 0) => {
+                  setSelectedReportIndex(reportIdx);
+                  setSelectedProductForBacktest(prod);
+                }}
               />
             ))}
           </div>
@@ -92,8 +103,12 @@ export const KatalogSection = () => {
       {/* Backtest Modal */}
       <BacktestModal
         product={selectedProductForBacktest}
+        initialReportIndex={selectedReportIndex}
         isOpen={!!selectedProductForBacktest}
-        onClose={() => setSelectedProductForBacktest(null)}
+        onClose={() => {
+          setSelectedProductForBacktest(null);
+          setSelectedReportIndex(0);
+        }}
       />
 
     </section>

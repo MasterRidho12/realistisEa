@@ -1,13 +1,18 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, TrendingUp, ShieldAlert, Award, FileText, MessageCircle, ExternalLink, Eye, Activity } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 
-export const BacktestModal = ({ product, isOpen, onClose }) => {
+export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose }) => {
   const { getWhatsAppLink, trackWaClick } = useData();
+  const [selectedReportIdx, setSelectedReportIdx] = useState(initialReportIndex);
+
+  useEffect(() => {
+    setSelectedReportIdx(initialReportIndex || 0);
+  }, [product?.id, initialReportIndex, isOpen]);
 
   if (!isOpen || !product) return null;
 
-  const details = product.backtestDetails || {
+  const baseDetails = product.backtestDetails || {
     period: '02.01.2015 - 08.01.2025 (10 Tahun - M30)',
     initialDeposit: '$1,000.00',
     netProfit: '$3,020,878.36',
@@ -19,20 +24,26 @@ export const BacktestModal = ({ product, isOpen, onClose }) => {
     notes: 'Laporan resmi pengujian Every-Tick 99.90% Tickstory dengan Quant Analyzer periode 2015-2025.'
   };
 
+  const reports = Array.isArray(baseDetails.reports) ? baseDetails.reports : [];
+  const activeReport = reports[selectedReportIdx] || reports[0] || null;
+  const details = activeReport ? { ...baseDetails, ...activeReport } : baseDetails;
+  const previewImage = details.backtestImage || product.backtestImage || '/images/backtest-rgrowth.png';
+  const pageCount = details.pageCount || 114;
+
   const handleSewaClick = () => {
     trackWaClick(product.name);
     window.open(getWhatsAppLink(product), '_blank');
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
         {/* Modal Dialog Card */}
         <div 
-          className="relative w-full max-w-4xl bg-[#0D1B16] border border-[#1E382E] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] overflow-hidden my-6 transition-all"
+          className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#0D1B16] border border-[#1E382E] rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] overflow-hidden transition-all"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header Bar */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[#1E382E] bg-[#081410]/90">
+          <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[#1E382E] bg-[#081410]/90">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30">
                 <FileText className="w-5 h-5" />
@@ -67,20 +78,62 @@ export const BacktestModal = ({ product, isOpen, onClose }) => {
           </div>
 
           {/* Modal Body */}
-          <div className="p-5 sm:p-6 space-y-6 max-h-[75vh] overflow-y-auto">
+          <div className="flex-1 p-5 sm:p-6 space-y-6 overflow-y-auto">
             
+            {/* Multi-Report Variant Switcher (if product has multiple PDF backtests) */}
+            {reports.length > 1 && (
+              <div className="p-3 rounded-xl bg-[#081410] border border-[#1E382E] space-y-2">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                  Pilih Variasi Risk & Modal ({reports.length} Laporan PDF Resmi)
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {reports.map((rep, idx) => {
+                    const isActive = idx === selectedReportIdx;
+                    return (
+                      <button
+                        key={rep.id || idx}
+                        type="button"
+                        onClick={() => setSelectedReportIdx(idx)}
+                        className={`text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                          isActive
+                            ? 'bg-[#0B241A] border-[#10B981] shadow-[0_0_15px_rgba(16,185,129,0.2)]'
+                            : 'bg-[#0D1B16] border-[#1E382E] hover:border-[#10B981]/40'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className={`text-xs font-extrabold ${isActive ? 'text-[#10B981]' : 'text-white'}`}>
+                            {rep.label}
+                          </span>
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#081410] border border-[#1E382E] text-amber-400 font-bold">
+                            {rep.pageCount || 46} Hal PDF
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-gray-400">
+                          Net Profit: <span className="text-emerald-400 font-bold">{rep.netProfit}</span> &bull; DD: <span className="text-white font-semibold">{rep.maxDrawdown}</span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* Backtest Chart Image Preview */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs text-gray-400">
-                <span className="font-semibold text-gray-300">Laporan Resmi Quant Analyzer & Kurva Ekuitas</span>
-                <span className="text-emerald-400 font-medium">Tickstory 99.9% Everytick Modeling</span>
+                <span className="font-semibold text-gray-300">
+                  {details.reportTitle || 'Laporan Resmi Quant Analyzer & Kurva Ekuitas'}
+                </span>
+                <span className="text-emerald-400 font-medium">
+                  {details.modelingSubtitle || details.modelingQuality || 'Tickstory 99.9% Everytick Modeling'}
+                </span>
               </div>
               <div className="w-full bg-[#081410] border border-[#1E382E] rounded-xl overflow-hidden p-2 shadow-inner">
                 <img
-                  src={product.backtestImage || '/images/backtest-rgrowth.png'}
+                  src={previewImage}
                   alt={`Laporan Backtest ${product.name}`}
                   className="w-full h-auto object-contain rounded-lg max-h-[420px] mx-auto cursor-zoom-in"
-                  onClick={() => window.open(product.backtestImage || '/images/backtest-rgrowth.png', '_blank')}
+                  onClick={() => window.open(previewImage, '_blank')}
                   onError={(e) => {
                     e.target.src = '/images/backtest-rgrowth.png';
                   }}
@@ -132,7 +185,7 @@ export const BacktestModal = ({ product, isOpen, onClose }) => {
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#10B981]/15 hover:bg-[#10B981]/25 border border-[#10B981]/40 text-[#10B981] text-xs font-bold transition-all shadow-[0_0_10px_rgba(16,185,129,0.2)] hover:border-[#10B981] cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
-                    <span>Lihat Dokumen Lengkap (114 Hal)</span>
+                    <span>Lihat Dokumen Lengkap ({pageCount} Hal)</span>
                   </a>
                 )}
               </div>
@@ -219,6 +272,36 @@ export const BacktestModal = ({ product, isOpen, onClose }) => {
                     <span className="text-sm sm:text-base font-extrabold text-white">{details.winCount} / {details.lossCount}</span>
                   </div>
                 )}
+                {details.recoveryFactor && (
+                  <div className="bg-[#081410] border border-[#1E382E] p-3 rounded-xl">
+                    <span className="text-[11px] text-gray-400 block mb-0.5">Recovery Factor</span>
+                    <span className="text-sm sm:text-base font-extrabold text-[#10B981]">{details.recoveryFactor}</span>
+                  </div>
+                )}
+                {details.sharpeRatio && (
+                  <div className="bg-[#081410] border border-[#1E382E] p-3 rounded-xl">
+                    <span className="text-[11px] text-gray-400 block mb-0.5">Sharpe Ratio</span>
+                    <span className="text-sm sm:text-base font-extrabold text-white">{details.sharpeRatio}</span>
+                  </div>
+                )}
+                {details.equityDrawdown && (
+                  <div className="bg-[#081410] border border-[#1E382E] p-3 rounded-xl">
+                    <span className="text-[11px] text-gray-400 block mb-0.5">Equity DD Maximal</span>
+                    <span className="text-sm sm:text-base font-extrabold text-amber-400">{details.equityDrawdown}</span>
+                  </div>
+                )}
+                {details.expectedPayoff && (
+                  <div className="bg-[#081410] border border-[#1E382E] p-3 rounded-xl">
+                    <span className="text-[11px] text-gray-400 block mb-0.5">Expected Payoff</span>
+                    <span className="text-sm sm:text-base font-extrabold text-[#10B981]">{details.expectedPayoff}</span>
+                  </div>
+                )}
+                {details.lotSetting && (
+                  <div className="bg-[#081410] border border-[#1E382E] p-3 rounded-xl col-span-2">
+                    <span className="text-[11px] text-gray-400 block mb-0.5">Setting Risk & Lot</span>
+                    <span className="text-sm sm:text-base font-extrabold text-white">{details.lotSetting}</span>
+                  </div>
+                )}
                 {details.sqn && (
                   <div className="bg-[#081410] border border-[#1E382E] p-3 rounded-xl">
                     <span className="text-[11px] text-gray-400 block mb-0.5">System Quality (SQN)</span>
@@ -240,9 +323,11 @@ export const BacktestModal = ({ product, isOpen, onClose }) => {
           </div>
 
           {/* Footer Actions */}
-          <div className="px-6 py-4 border-t border-[#1E382E] bg-[#081410]/90 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="shrink-0 px-6 py-4 border-t border-[#1E382E] bg-[#081410]/90 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="text-xs text-gray-400 text-center sm:text-left">
-              Laporan resmi 114 halaman dapat dilihat langsung secara transparan melalui tombol di atas.
+              {details.reportPdf
+                ? `Laporan resmi ${pageCount} halaman berwatermark RealistisEA dapat dilihat langsung melalui tombol di atas.`
+                : 'Ringkasan hasil pengujian historis EA RealistisEA.'}
             </div>
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
               <button

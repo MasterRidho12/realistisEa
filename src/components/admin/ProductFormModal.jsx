@@ -269,9 +269,11 @@ export const ProductFormModal = ({ isOpen, onClose, onSave, productToEdit }) => 
                       className="w-full bg-[#081410] border border-[#1E382E] focus:border-[#10B981] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white outline-none"
                     >
                       <option value="Breakout">Breakout</option>
+                      <option value="Gold AI">Gold AI</option>
                       <option value="Trend Following">Trend Following</option>
                       <option value="Scalping">Scalping</option>
                       <option value="Swing">Swing</option>
+                      <option value="News Trading">News Trading</option>
                     </select>
                   </div>
                 </div>

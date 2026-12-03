@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, MessageCircle, BarChart3, Layers, Server, ShieldCheck, DollarSign, ExternalLink, Activity, Clock } from 'lucide-react';
+import { Check, MessageCircle, BarChart3, Layers, Server, ShieldCheck, DollarSign, ExternalLink, Activity, Clock, FileText, Eye } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 
 export const EaCard = ({ product, onOpenBacktest }) => {
@@ -7,6 +7,7 @@ export const EaCard = ({ product, onOpenBacktest }) => {
   const isComingSoon = Boolean(
     product.comingSoon || (product.badgeText || '').toLowerCase().includes('coming soon')
   );
+  const reports = product.backtestDetails?.reports || product.backtest_details?.reports || [];
 
   const handleSewaClick = () => {
     trackWaClick(product.name);
@@ -103,7 +104,7 @@ export const EaCard = ({ product, onOpenBacktest }) => {
         </div>
 
         {/* Checklist of Features */}
-        <div className="space-y-2 mb-6">
+        <div className="space-y-2 mb-5">
           {(product.features || []).map((feature, idx) => (
             <div key={idx} className="flex items-center gap-2.5 text-xs sm:text-sm text-gray-300">
               <div className="w-4 h-4 rounded-full bg-[#10B981]/20 flex items-center justify-center shrink-0">
@@ -113,6 +114,67 @@ export const EaCard = ({ product, onOpenBacktest }) => {
             </div>
           ))}
         </div>
+
+        {/* Multi-PDF Backtest Reports directly visible in catalog card */}
+        {reports.length > 0 && (
+          <div className="mb-5 p-3 rounded-xl bg-[#081410] border border-[#1E382E] space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                <FileText className="w-3.5 h-3.5" />
+                <span>PDF Hasil Backtest ({reports.length} Variasi Risk & Modal)</span>
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {reports.map((rep, idx) => {
+                const pdfHref = rep.reportPdf
+                  ? `${rep.reportPdf}${rep.reportPdf.includes('?') ? '&' : '?'}v=3#toolbar=0&navpanes=0`
+                  : null;
+                return (
+                  <div
+                    key={rep.id || idx}
+                    className="p-2.5 rounded-lg bg-[#0D1B16] border border-[#1E382E] hover:border-[#10B981]/50 transition-colors flex flex-col justify-between gap-2"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-1.5 mb-1">
+                        <span className="text-[11px] font-extrabold text-amber-400">
+                          {rep.shortLabel || rep.label}
+                        </span>
+                        <span className="text-[10px] font-semibold text-gray-400">
+                          {rep.pageCount ? `${rep.pageCount} Hal` : 'PDF'}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-gray-300 leading-snug">
+                        Net: <strong className="text-[#10B981]">{rep.netProfit}</strong>
+                        <span className="text-gray-500"> &bull; </span>
+                        DD: <strong className="text-white">{rep.maxDrawdown?.split(' ')[0]}</strong>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {pdfHref && (
+                        <a
+                          href={pdfHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#10B981]/15 hover:bg-[#10B981]/25 border border-[#10B981]/40 text-[#10B981] text-[11px] font-bold transition-colors"
+                        >
+                          <Eye className="w-3 h-3" />
+                          <span>Lihat PDF</span>
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onOpenBacktest(product, idx)}
+                        className="px-2.5 py-1.5 rounded-lg bg-[#081410] hover:bg-[#13271F] border border-[#1E382E] text-gray-300 hover:text-white text-[11px] font-semibold transition-colors cursor-pointer"
+                      >
+                        Detail
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* MQL5 Live Signal Link (if available) */}
