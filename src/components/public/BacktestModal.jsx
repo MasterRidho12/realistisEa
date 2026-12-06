@@ -125,8 +125,13 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
                     Pilih Profil Risk &amp; Modal ({reports.length} Tab)
                   </span>
                   {activeReport?.label && (
-                    <span className="text-[10px] sm:text-[11px] font-semibold text-emerald-400">
-                      {activeReport.label}
+                    <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-emerald-400">
+                      <span>{activeReport.label}</span>
+                      {(activeReport.recommended || activeReport.badgeText) && (
+                        <span className="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-amber-400/15 text-amber-400 border border-amber-400/40">
+                          {activeReport.badgeText || 'REKOMENDASI'}
+                        </span>
+                      )}
                     </span>
                   )}
                 </div>
@@ -158,8 +163,15 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
                           }`}
                         />
                         <div className="min-w-0 leading-tight">
-                          <div className={`text-[11px] sm:text-xs font-extrabold truncate ${isActive ? 'text-[#10B981]' : 'text-white'}`}>
-                            {rep.shortLabel || rep.label}
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className={`text-[11px] sm:text-xs font-extrabold ${isActive ? 'text-[#10B981]' : 'text-white'}`}>
+                              {rep.shortLabel || rep.label}
+                            </span>
+                            {(rep.recommended || rep.badgeText) && (
+                              <span className="inline-block px-1.5 py-0.5 rounded-full text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider bg-amber-400/15 text-amber-400 border border-amber-400/40 shrink-0">
+                                {rep.badgeText || 'REKOMENDASI'}
+                              </span>
+                            )}
                           </div>
                           <div className="text-[10px] text-gray-400 truncate mt-0.5">
                             {repHasData

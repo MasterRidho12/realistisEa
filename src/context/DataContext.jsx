@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v20';
+const STORAGE_KEY = 'realistisea_data_v21';
 
 const RGROWTH_MONTHLY_PERFORMANCE = [
   { year: 2025, months: [16940, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ytd: 16940 },
@@ -25,6 +25,7 @@ const RD5_REPORTS = [
     id: 'risk-3-10000',
     label: 'Risk 3% • Modal $10,000',
     shortLabel: 'Risk 3% • $10,000',
+    recommended: true,
     period: '01.01.2025 - 30.11.2026 (H1)',
     initialDeposit: '$10,000.00',
     netProfit: '$43,180.36',
