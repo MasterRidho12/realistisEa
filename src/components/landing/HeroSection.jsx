@@ -83,7 +83,7 @@ export default function HeroSection() {
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1B16] border border-[#1E382E]">
                 <Cpu className="w-3.5 h-3.5 text-[#EAB308]" />
                 <span className="text-xs font-medium text-gray-300">
-                  {hero.platformSupport || 'MT4 Supported'}
+                  {hero.platformSupport || 'MT4/MT5 Supported'}
                 </span>
               </div>
             </div>

@@ -78,7 +78,7 @@ export const AdminDashboard = () => {
       verifiedYears: settings.hero?.verifiedYears || '10 Tahun',
       heroImage: settings.hero?.heroImage || '/images/hero-robot-full.png',
       systemStatus: settings.hero?.systemStatus || 'System Status: Online',
-      platformSupport: settings.hero?.platformSupport || 'MT4 Supported',
+      platformSupport: settings.hero?.platformSupport || 'MT4/MT5 Supported',
     },
     vps: {
       title: settings.vps?.title || 'Layanan VPS Trading 24/7',

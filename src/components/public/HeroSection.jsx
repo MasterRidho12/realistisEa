@@ -84,7 +84,7 @@ export const HeroSection = () => {
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0D1B16]/80 border border-[#1E382E]">
                 <Terminal className="w-3.5 h-3.5 text-amber-400" />
                 <span className="text-xs font-semibold text-gray-200">
-                  {hero.platformSupport || 'MT4 Supported'}
+                  {hero.platformSupport || 'MT4/MT5 Supported'}
                 </span>
               </div>
             </div>

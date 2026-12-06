@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v21';
+const STORAGE_KEY = 'realistisea_data_v22';
 
 const RGROWTH_MONTHLY_PERFORMANCE = [
   { year: 2025, months: [16940, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ytd: 16940 },
@@ -459,7 +459,7 @@ export const DEFAULT_SETTINGS = {
     headlineHighlight: 'XAUUSD REALISTIS',
     subheadline: 'Jalankan algoritma trading otomatis dengan manajemen risiko teruji 2% per trade untuk pertumbuhan akun jangka panjang.',
     systemStatus: 'System Status: Online',
-    platformSupport: 'MT4 Supported',
+    platformSupport: 'MT4/MT5 Supported',
     winrate: '96.64%',
     drawdown: '5.69%',
     verifiedYears: '10 Tahun',
