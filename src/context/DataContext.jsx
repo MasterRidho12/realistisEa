@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v17';
+const STORAGE_KEY = 'realistisea_data_v18';
 
 const RD5_REPORTS = [
   {
@@ -309,6 +309,7 @@ export const DEFAULT_PRODUCTS = [
     features: [
       'RD5 Gold Strategy (XAUUSD)',
       'Mendukung Modal Mulai $300',
+      'SL, Take Profit & Trailing Stop',
       'Auto-Compounding Lot Management',
       'Backtest 100% Real Ticks',
     ],
