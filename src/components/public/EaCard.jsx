@@ -43,23 +43,23 @@ export const EaCard = ({ product, onOpenBacktest }) => {
   };
 
   return (
-    <div className="relative group bg-[#0D1B16] border border-[#1E382E] hover:border-[#10B981]/50 rounded-2xl p-5 sm:p-6 transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_15px_40px_rgba(16,185,129,0.15)] flex flex-col justify-between">
+    <div className="relative group bg-[#0D1B16] border border-[#1E382E] hover:border-[#10B981]/50 rounded-2xl p-4 pt-6 sm:p-6 transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_15px_40px_rgba(16,185,129,0.15)] flex flex-col justify-between">
       
       {/* Top Badge (if any) */}
       {product.badgeText && (
-        <div className="absolute -top-3.5 right-6 z-10">
-          <span className={`inline-block px-3 py-1 rounded-full text-[10px] sm:text-xs font-extrabold uppercase tracking-wider border ${getBadgeClasses(product.badgeColor)}`}>
+        <div className="absolute -top-3 right-4 sm:right-6 z-10">
+          <span className={`inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-extrabold uppercase tracking-wider border ${getBadgeClasses(product.badgeColor)}`}>
             {product.badgeText}
           </span>
         </div>
       )}
 
-      {/* Main Content Area: Left Avatar (desktop) & Right Info */}
+      {/* Main Content Area: Left Avatar & Right Info on all sizes */}
       <div>
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 mb-5">
+        <div className="flex flex-row items-center sm:items-start gap-3.5 sm:gap-5 mb-4 sm:mb-5">
           
           {/* Avatar / Robot Image Frame */}
-          <div className="relative shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#081410] border border-[#1E382E] p-2 flex items-center justify-center shadow-inner group-hover:border-[#10B981]/40 transition-colors">
+          <div className="relative shrink-0 w-[76px] h-[76px] sm:w-28 sm:h-28 rounded-2xl bg-[#081410] border border-[#1E382E] p-1.5 sm:p-2 flex items-center justify-center shadow-inner group-hover:border-[#10B981]/40 transition-colors">
             {/* Emerald ambient glow inside avatar */}
             <div className="absolute inset-0 bg-[#10B981]/10 rounded-2xl blur-sm -z-0" />
             <img
@@ -73,19 +73,19 @@ export const EaCard = ({ product, onOpenBacktest }) => {
           </div>
 
           {/* Title & Pricing */}
-          <div className="flex-1 text-center sm:text-left">
-            <h3 className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-emerald-400 transition-colors leading-tight">
+          <div className="flex-1 min-w-0 text-left">
+            <h3 className="text-lg sm:text-2xl font-extrabold text-white group-hover:text-emerald-400 transition-colors leading-tight">
               {product.name}
             </h3>
             
             {/* Price Tags */}
-            <div className="mt-2 space-y-1">
-              <div className="text-sm sm:text-base font-bold text-white">
+            <div className="mt-1 sm:mt-2 space-y-1">
+              <div className="text-xs sm:text-base font-bold text-white leading-snug">
                 {product.rentalPrice}
               </div>
               {product.vpsPrice && (
-                <div className="text-xs font-medium text-gray-400 flex items-center justify-center sm:justify-start gap-1.5">
-                  <Server className="w-3.5 h-3.5 text-emerald-400" />
+                <div className="text-[11px] sm:text-xs font-medium text-gray-400 flex items-center justify-start gap-1.5">
+                  <Server className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span>{product.vpsPrice}</span>
                 </div>
               )}
@@ -93,23 +93,23 @@ export const EaCard = ({ product, onOpenBacktest }) => {
           </div>
         </div>
 
-        {/* 4 Technical Metrics: 2x2 grid on mobile, 4 columns on desktop */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-xl bg-[#081410] border border-[#1E382E] mb-5">
-          <div className="text-center">
+        {/* 4 Technical Metrics: 2x2 framed grid on mobile, 4 columns on desktop */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 p-2.5 sm:p-3 rounded-xl bg-[#081410] border border-[#1E382E] mb-4 sm:mb-5">
+          <div className="text-center bg-[#0D1B16]/70 sm:bg-transparent border border-[#1E382E]/60 sm:border-0 rounded-lg py-2 px-1.5 sm:p-0 flex flex-col justify-center">
             <span className="text-[10px] text-gray-400 font-medium uppercase tracking-wider block">Target Profit</span>
-            <span className="text-xs sm:text-sm font-extrabold text-[#10B981]">{product.targetProfit || '2-10%/bln'}</span>
+            <span className="text-xs sm:text-sm font-extrabold text-[#10B981] leading-tight mt-0.5">{product.targetProfit || '2-10%/bln'}</span>
           </div>
-          <div className="text-center">
+          <div className="text-center bg-[#0D1B16]/70 sm:bg-transparent border border-[#1E382E]/60 sm:border-0 rounded-lg py-2 px-1.5 sm:p-0 flex flex-col justify-center">
             <span className="text-[10px] text-gray-400 font-medium uppercase tracking-wider block">Maksimal Risiko</span>
-            <span className="text-xs sm:text-sm font-extrabold text-white">{product.maxRisk || '2% per trade'}</span>
+            <span className="text-xs sm:text-sm font-extrabold text-white leading-tight mt-0.5">{product.maxRisk || '2% per trade'}</span>
           </div>
-          <div className="text-center">
+          <div className="text-center bg-[#0D1B16]/70 sm:bg-transparent border border-[#1E382E]/60 sm:border-0 rounded-lg py-2 px-1.5 sm:p-0 flex flex-col justify-center">
             <span className="text-[10px] text-gray-400 font-medium uppercase tracking-wider block">Deposit Minimal</span>
-            <span className="text-xs sm:text-sm font-extrabold text-amber-400">{product.minDeposit || '$100'}</span>
+            <span className="text-xs sm:text-sm font-extrabold text-amber-400 leading-tight mt-0.5">{product.minDeposit || '$100'}</span>
           </div>
-          <div className="text-center">
+          <div className="text-center bg-[#0D1B16]/70 sm:bg-transparent border border-[#1E382E]/60 sm:border-0 rounded-lg py-2 px-1.5 sm:p-0 flex flex-col justify-center">
             <span className="text-[10px] text-gray-400 font-medium uppercase tracking-wider block">Platform</span>
-            <span className="text-xs sm:text-sm font-extrabold text-white">{product.platform || 'MT4'}</span>
+            <span className="text-xs sm:text-sm font-extrabold text-white leading-tight mt-0.5">{product.platform || 'MT4'}</span>
           </div>
         </div>
 
