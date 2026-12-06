@@ -451,6 +451,74 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
               </div>
             </div>
 
+            {/* Monthly Performance Table ($) */}
+            {Array.isArray(details.monthlyPerformance) && details.monthlyPerformance.length > 0 && (
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+                    Monthly Performance ($)
+                  </h4>
+                  <span className="sm:hidden text-[10px] text-gray-500 italic">
+                    Geser tabel &rarr;
+                  </span>
+                </div>
+                <div className="w-full overflow-x-auto rounded-xl border border-[#1E382E] bg-[#081410]">
+                  <table className="w-full min-w-[760px] text-right border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#1E382E] bg-[#0B1F17] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                        <th className="sticky left-0 z-10 bg-[#0B1F17] px-3 py-2.5 text-left border-r border-[#1E382E]/70">
+                          Year
+                        </th>
+                        {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m) => (
+                          <th key={m} className="px-2.5 py-2.5">
+                            {m}
+                          </th>
+                        ))}
+                        <th className="px-3 py-2.5 text-emerald-400 border-l border-[#1E382E]/70 bg-[#0B241A]/60">
+                          YTD
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#1E382E]/60 text-[11px] sm:text-xs font-mono">
+                      {details.monthlyPerformance.map((row) => (
+                        <tr key={row.year} className="hover:bg-[#0D1B16]/80 transition-colors">
+                          <td className="sticky left-0 z-10 bg-[#081410] px-3 py-2.5 text-left font-sans font-extrabold text-white border-r border-[#1E382E]/70">
+                            {row.year}
+                          </td>
+                          {(row.months || []).map((val, idx) => {
+                            const num = Number(val);
+                            const isZero = val === null || val === undefined || num === 0;
+                            const formatted = isZero
+                              ? '-'
+                              : num < 0
+                                ? `-${Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                                : num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                            return (
+                              <td
+                                key={idx}
+                                className={`px-2.5 py-2.5 whitespace-nowrap ${
+                                  isZero
+                                    ? 'text-gray-500'
+                                    : num < 0
+                                      ? 'text-red-400 font-semibold'
+                                      : 'text-[#10B981] font-semibold'
+                                }`}
+                              >
+                                {formatted}
+                              </td>
+                            );
+                          })}
+                          <td className="px-3 py-2.5 whitespace-nowrap font-extrabold text-[#10B981] border-l border-[#1E382E]/70 bg-[#0B241A]/40">
+                            ${Number(row.ytd || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
             {/* Notes & Risk Transparency */}
             <div className="bg-[#0B241A]/50 border border-[#1E382E] p-3.5 sm:p-4 rounded-xl flex items-start gap-3">
               <ShieldAlert className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />

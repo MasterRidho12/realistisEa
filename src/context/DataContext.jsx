@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v16';
+const STORAGE_KEY = 'realistisea_data_v17';
 
 const RD5_REPORTS = [
   {
@@ -38,6 +38,10 @@ const RD5_REPORTS = [
       { src: '/images/backtest-rd5-gold-report.jpg', label: 'Strategy Tester Report' },
       { src: '/images/backtest-rd5-gold-graph.jpg', label: 'Grafik Balance & Equity' },
       { src: '/images/backtest-rd5-gold-stats.jpg', label: 'Statistik & Distribusi Entry' },
+    ],
+    monthlyPerformance: [
+      { year: 2026, months: [2814.4, 1589.32, 2240.51, 108.46, 2683.78, 3969.91, 2163.17, 6435.37, 4449.76, 5678.38, 755.32, 0], ytd: 32888.38 },
+      { year: 2025, months: [381.18, 973.47, 869.1, 1046, 79.95, 1961.21, -782.06, 943.04, 2000.02, 1167.8, 125.55, 1526.72], ytd: 10291.98 },
     ],
     notes: 'Pengujian MT5 Strategy Tester menggunakan Every tick based on real ticks 100% Real Ticks (167.628.735 ticks) akun PT. Trijaya Pratama Futures dengan profil Risk 3% dan modal $10,000.00. Total Net Profit $43,180.36 (+431.8%), Balance DD Max 3.95% ($2,090.92), Balance DD Relative 9.60% ($1,511.55), Equity DD Max 6.28% ($3,367.78), Equity DD Relative 10.88% ($1,736.95), PF 2.21, Recovery Factor 12.82, Sharpe Ratio 8.07.',
   },
@@ -73,6 +77,10 @@ const RD5_REPORTS = [
       { src: '/images/backtest-rd5-5-6-300-graph.jpg', label: 'Grafik Balance & Equity' },
       { src: '/images/backtest-rd5-5-6-300-stats.jpg', label: 'Statistik & Distribusi Entry' },
     ],
+    monthlyPerformance: [
+      { year: 2026, months: [1885.88, 1309.63, 2197.06, -38.98, 3480.97, 6239.35, 4172.57, 16482.88, 15257.58, 25054.09, 3512.5, 0], ytd: 79553.53 },
+      { year: 2025, months: [76.25, 183.42, 144.86, 168.61, -11.78, 554.72, -348, 353.63, 710.48, 521.39, 62.78, 782.25], ytd: 3198.61 },
+    ],
     notes: 'Pengujian MT5 Strategy Tester menggunakan Every tick based on real ticks 100% Real Ticks (167.628.735 ticks) akun PT. Trijaya Pratama Futures dengan profil Risk 5-6% dan modal $300.00. Total Net Profit $82,752.14, Balance DD Max 13.38% ($11,017.54), Balance DD Relative 37.16% ($566.84), Equity DD Max 20.73% ($17,745.61), Equity DD Relative 40.53% ($651.36), PF 2.34, Recovery Factor 4.66, Sharpe Ratio 7.34.',
   },
   {
@@ -106,6 +114,10 @@ const RD5_REPORTS = [
       { src: '/images/backtest-rd5-5-6-1000-report.jpg', label: 'Strategy Tester Report' },
       { src: '/images/backtest-rd5-5-6-1000-graph.jpg', label: 'Grafik Balance & Equity' },
       { src: '/images/backtest-rd5-5-6-1000-stats.jpg', label: 'Statistik & Distribusi Entry' },
+    ],
+    monthlyPerformance: [
+      { year: 2026, months: [5592.38, 3882.03, 6630.38, -238.38, 10322.3, 18710.9, 12309.7, 49153.38, 45485.38, 74651.82, 10464.06, 0], ytd: 236963.95 },
+      { year: 2025, months: [152.51, 360.57, 434.54, 622.98, -129.98, 1683.86, -836.78, 943.04, 2096.21, 1510.1, 188.32, 2376.35], ytd: 9401.72 },
     ],
     notes: 'Pengujian MT5 Strategy Tester menggunakan Every tick based on real ticks 100% Real Ticks (167.628.735 ticks) akun PT. Trijaya Pratama Futures dengan profil Risk 5-6% dan modal $1,000.00. Total Net Profit $246,365.67, Balance DD Max 13.42% ($32,891.78), Balance DD Relative 33.53% ($1,511.55), Equity DD Max 20.78% ($52,977.77), Equity DD Relative 36.76% ($1,736.95), PF 2.34, Recovery Factor 4.65, Sharpe Ratio 7.41.',
   },
@@ -141,6 +153,10 @@ const RD5_REPORTS = [
       { src: '/images/backtest-rd5-13-14-300-graph.jpg', label: 'Grafik Balance & Equity' },
       { src: '/images/backtest-rd5-13-14-300-stats.jpg', label: 'Statistik & Distribusi Entry' },
     ],
+    monthlyPerformance: [
+      { year: 2026, months: [38879.89, 36452.1, 79767.76, -13179.67, 178398.13, 416620.34, 251965.42, 662146.3, 400957.06, 463484.95, 57752.36, 0], ytd: 2573244.64 },
+      { year: 2025, months: [76.25, 295.62, 451.11, 809.06, -363.2, 3282.19, -1984.25, 2239.68, 6009.54, 5276.41, 916.48, 11973.19], ytd: 28982.08 },
+    ],
     notes: 'Pengujian MT5 Strategy Tester menggunakan Every tick based on real ticks 100% Real Ticks (167.628.735 ticks) akun PT. Trijaya Pratama Futures dengan profil Risk 13-14% dan modal $300.00. Total Net Profit $2,602,226.72, Balance DD Max 6.22% ($160,840.00), Balance DD Relative 62.28% ($3,589.98), Equity DD Max 9.83% ($259,060.00), Equity DD Relative 65.69% ($4,125.26), PF 2.56, Recovery Factor 10.04, Sharpe Ratio 5.94.',
   },
   {
@@ -174,6 +190,10 @@ const RD5_REPORTS = [
       { src: '/images/backtest-rd5-13-14-1000-report.jpg', label: 'Strategy Tester Report' },
       { src: '/images/backtest-rd5-13-14-1000-graph.jpg', label: 'Grafik Balance & Equity' },
       { src: '/images/backtest-rd5-13-14-1000-stats.jpg', label: 'Statistik & Distribusi Entry' },
+    ],
+    monthlyPerformance: [
+      { year: 2026, months: [131765.43, 123536.04, 270316.24, 18020.69, 376467.43, 503984.17, 251965.42, 662146.3, 400957.06, 463484.95, 57752.36, 0], ytd: 3260396.09 },
+      { year: 2025, months: [244.59, 1101.17, 1443.09, 2692.85, -1124.4, 11011.16, -6789.58, 7662.11, 20450.05, 17967.89, 3113.52, 40539.49], ytd: 98311.94 },
     ],
     notes: 'Pengujian MT5 Strategy Tester menggunakan Every tick based on real ticks 100% Real Ticks (167.628.735 ticks) akun PT. Trijaya Pratama Futures dengan profil Risk 13-14% dan modal $1,000.00. Total Net Profit $3,358,708.03, Balance DD Max 31.15% ($269,705.20), Balance DD Relative 63.01% ($12,281.54), Equity DD Max 38.92% ($340,088.29), Equity DD Relative 66.40% ($14,112.78), PF 2.43, Recovery Factor 9.88, Sharpe Ratio 5.75.',
   },
