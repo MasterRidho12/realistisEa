@@ -313,9 +313,41 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
                   <span className="text-xs sm:text-base font-extrabold text-[#10B981] break-words">{details.netProfit}</span>
                 </div>
                 <div className="bg-[#081410] border border-[#1E382E] p-2.5 sm:p-3 rounded-xl">
-                  <span className="text-[10px] sm:text-[11px] text-gray-400 block mb-0.5">Maximal Drawdown</span>
+                  <span className="text-[10px] sm:text-[11px] text-gray-400 block mb-0.5">
+                    {details.equityDrawdown || details.balanceRelativeDrawdown ? 'Balance DD Maximal' : 'Maximal Drawdown'}
+                  </span>
                   <span className="text-xs sm:text-base font-extrabold text-amber-400 break-words leading-tight block">{details.maxDrawdown}</span>
                 </div>
+                {details.balanceRelativeDrawdown && (
+                  <div className="bg-[#081410] border border-[#1E382E] p-2.5 sm:p-3 rounded-xl">
+                    <span className="text-[10px] sm:text-[11px] text-gray-400 block mb-0.5">Balance DD Relative</span>
+                    <span className="text-xs sm:text-base font-extrabold text-amber-400 break-words leading-tight block">{details.balanceRelativeDrawdown}</span>
+                  </div>
+                )}
+                {details.equityDrawdown && (
+                  <div className="bg-[#081410] border border-[#1E382E] p-2.5 sm:p-3 rounded-xl">
+                    <span className="text-[10px] sm:text-[11px] text-gray-400 block mb-0.5">Equity DD Maximal</span>
+                    <span className="text-xs sm:text-base font-extrabold text-amber-400 break-words leading-tight block">{details.equityDrawdown}</span>
+                  </div>
+                )}
+                {details.equityRelativeDrawdown && (
+                  <div className="bg-[#081410] border border-[#1E382E] p-2.5 sm:p-3 rounded-xl">
+                    <span className="text-[10px] sm:text-[11px] text-gray-400 block mb-0.5">Equity DD Relative</span>
+                    <span className="text-xs sm:text-base font-extrabold text-amber-400 break-words leading-tight block">{details.equityRelativeDrawdown}</span>
+                  </div>
+                )}
+                {details.balanceAbsoluteDrawdown && (
+                  <div className="bg-[#081410] border border-[#1E382E] p-2.5 sm:p-3 rounded-xl">
+                    <span className="text-[10px] sm:text-[11px] text-gray-400 block mb-0.5">Balance DD Absolute</span>
+                    <span className="text-xs sm:text-base font-extrabold text-white break-words">{details.balanceAbsoluteDrawdown}</span>
+                  </div>
+                )}
+                {details.equityAbsoluteDrawdown && (
+                  <div className="bg-[#081410] border border-[#1E382E] p-2.5 sm:p-3 rounded-xl">
+                    <span className="text-[10px] sm:text-[11px] text-gray-400 block mb-0.5">Equity DD Absolute</span>
+                    <span className="text-xs sm:text-base font-extrabold text-white break-words">{details.equityAbsoluteDrawdown}</span>
+                  </div>
+                )}
                 <div className="bg-[#081410] border border-[#1E382E] p-2.5 sm:p-3 rounded-xl">
                   <span className="text-[10px] sm:text-[11px] text-gray-400 block mb-0.5">Profit Factor</span>
                   <span className="text-xs sm:text-base font-extrabold text-white break-words">{details.profitFactor}</span>
@@ -396,12 +428,6 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
                   <div className="bg-[#081410] border border-[#1E382E] p-2.5 sm:p-3 rounded-xl">
                     <span className="text-[10px] sm:text-[11px] text-gray-400 block mb-0.5">Sharpe Ratio</span>
                     <span className="text-xs sm:text-base font-extrabold text-white break-words">{details.sharpeRatio}</span>
-                  </div>
-                )}
-                {details.equityDrawdown && (
-                  <div className="bg-[#081410] border border-[#1E382E] p-2.5 sm:p-3 rounded-xl">
-                    <span className="text-[10px] sm:text-[11px] text-gray-400 block mb-0.5">Equity DD Maximal</span>
-                    <span className="text-xs sm:text-base font-extrabold text-amber-400 break-words leading-tight block">{details.equityDrawdown}</span>
                   </div>
                 )}
                 {details.expectedPayoff && (

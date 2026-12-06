@@ -844,12 +844,32 @@ export const ProductFormModal = ({ isOpen, onClose, onSave, productToEdit }) => 
                           />
                         </div>
                         <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Balance DD Relative</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.balanceRelativeDrawdown || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'balanceRelativeDrawdown', e.target.value)}
+                            placeholder="9.60% ($...)"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-amber-400"
+                          />
+                        </div>
+                        <div>
                           <label className="block text-[11px] text-gray-400 mb-1">Equity DD Max</label>
                           <input
                             type="text"
                             value={activeReportTab.equityDrawdown || ''}
                             onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'equityDrawdown', e.target.value)}
                             placeholder="6.28% ($...)"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-amber-400"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Equity DD Relative</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.equityRelativeDrawdown || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'equityRelativeDrawdown', e.target.value)}
+                            placeholder="10.88% ($...)"
                             className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-amber-400"
                           />
                         </div>
