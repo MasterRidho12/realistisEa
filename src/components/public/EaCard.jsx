@@ -125,8 +125,8 @@ export const EaCard = ({ product, onOpenBacktest }) => {
           ))}
         </div>
 
-        {/* Multi-Report Backtest Variations directly visible in catalog card */}
-        {reports.length > 0 && (
+        {/* Multi-Report Backtest Variations directly visible in catalog card (opt-in) */}
+        {bd?.showReportsOnCard && reports.length > 0 && (
           <div className="mb-5 p-3 rounded-xl bg-[#081410] border border-[#1E382E] space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">

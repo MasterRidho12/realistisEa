@@ -1,6 +1,35 @@
 import React, { useState, useEffect } from 'react';
 import { X, Upload, Plus, Trash2, Image as ImageIcon, Eye, Check, Server, Shield, Sparkles } from 'lucide-react';
 
+const DEFAULT_GALLERY_SLOTS = [
+  { src: '', label: 'Strategy Tester Report' },
+  { src: '', label: 'Grafik Balance & Equity' },
+  { src: '', label: 'Statistik & Distribusi Entry' },
+];
+
+const compressImageFile = (file, maxWidth = 1400, quality = 0.84) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => resolve(reader.result);
+      img.onload = () => {
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
 export const ProductFormModal = ({ isOpen, onClose, onSave, productToEdit }) => {
   const isEditing = !!productToEdit;
 
@@ -41,9 +70,11 @@ export const ProductFormModal = ({ isOpen, onClose, onSave, productToEdit }) => 
 
   const [formData, setFormData] = useState(defaultForm);
   const [activeTab, setActiveTab] = useState('basic'); // 'basic', 'features', 'backtest'
+  const [selectedReportTabIdx, setSelectedReportTabIdx] = useState(0);
   const [newFeatureText, setNewFeatureText] = useState('');
 
   useEffect(() => {
+    setSelectedReportTabIdx(0);
     if (productToEdit) {
       setFormData({
         ...defaultForm,
@@ -110,6 +141,109 @@ export const ProductFormModal = ({ isOpen, onClose, onSave, productToEdit }) => 
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  // Multi-tab backtest preset helpers
+  const reportTabs = Array.isArray(formData.backtestDetails?.reports)
+    ? formData.backtestDetails.reports
+    : [];
+  const activeReportTab = reportTabs[selectedReportTabIdx] || reportTabs[0] || null;
+
+  const handleReportFieldChange = (idx, field, value) => {
+    setFormData((prev) => {
+      const current = Array.isArray(prev.backtestDetails?.reports) ? [...prev.backtestDetails.reports] : [];
+      if (!current[idx]) return prev;
+      current[idx] = { ...current[idx], [field]: value };
+      return {
+        ...prev,
+        backtestDetails: { ...prev.backtestDetails, reports: current },
+      };
+    });
+  };
+
+  const handleReportImageChange = (reportIdx, imgIdx, srcValue) => {
+    setFormData((prev) => {
+      const current = Array.isArray(prev.backtestDetails?.reports) ? [...prev.backtestDetails.reports] : [];
+      if (!current[reportIdx]) return prev;
+      const existingImgs = Array.isArray(current[reportIdx].backtestImages)
+        ? current[reportIdx].backtestImages
+        : DEFAULT_GALLERY_SLOTS.map((s) => ({ ...s }));
+      const slots = DEFAULT_GALLERY_SLOTS.map((def, i) => ({
+        label: existingImgs[i]?.label || def.label,
+        src: existingImgs[i]?.src || '',
+      }));
+      slots[imgIdx] = { ...slots[imgIdx], src: srcValue };
+      current[reportIdx] = {
+        ...current[reportIdx],
+        backtestImages: slots,
+        backtestImage: slots[0]?.src || current[reportIdx].backtestImage || '',
+      };
+      return {
+        ...prev,
+        backtestDetails: { ...prev.backtestDetails, reports: current },
+      };
+    });
+  };
+
+  const handleReportImageUpload = async (reportIdx, imgIdx, e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 6 * 1024 * 1024) {
+      alert('Ukuran file maksimal 6MB');
+      return;
+    }
+    try {
+      const dataUrl = await compressImageFile(file);
+      handleReportImageChange(reportIdx, imgIdx, dataUrl);
+    } catch {
+      alert('Gagal memproses file gambar');
+    }
+  };
+
+  const handleAddReportTab = () => {
+    const newTab = {
+      id: 'risk-' + Date.now(),
+      label: 'Risk Baru • Modal $...',
+      shortLabel: 'Risk Baru • $...',
+      period: formData.backtestDetails?.period || '01.01.2025 - 30.11.2026 (H1)',
+      initialDeposit: '',
+      netProfit: '',
+      grossProfit: '',
+      grossLoss: '',
+      profitFactor: '',
+      recoveryFactor: '',
+      sharpeRatio: '',
+      expectedPayoff: '',
+      maxDrawdown: '',
+      equityDrawdown: '',
+      winRate: '',
+      winCount: '',
+      lossCount: '',
+      totalTrades: '',
+      modelingQuality: '100% Real Ticks (MT5)',
+      backtestImages: DEFAULT_GALLERY_SLOTS.map((s) => ({ ...s })),
+      notes: '',
+    };
+    const nextIdx = reportTabs.length;
+    setFormData((prev) => ({
+      ...prev,
+      backtestDetails: {
+        ...prev.backtestDetails,
+        reports: [...(prev.backtestDetails?.reports || []), newTab],
+      },
+    }));
+    setSelectedReportTabIdx(nextIdx);
+  };
+
+  const handleRemoveReportTab = (idx) => {
+    setFormData((prev) => {
+      const next = (prev.backtestDetails?.reports || []).filter((_, i) => i !== idx);
+      return {
+        ...prev,
+        backtestDetails: { ...prev.backtestDetails, reports: next },
+      };
+    });
+    setSelectedReportTabIdx((prevIdx) => Math.max(0, prevIdx > idx ? prevIdx - 1 : prevIdx === idx ? 0 : prevIdx));
   };
 
   // Checklist feature handlers
@@ -529,6 +663,304 @@ export const ProductFormModal = ({ isOpen, onClose, onSave, productToEdit }) => 
             {/* TAB 3: BACKTEST REPORT DETAILS */}
             {activeTab === 'backtest' && (
               <div className="space-y-4">
+
+                {/* Multi-Tab Preset Manager (if configured, or allow adding tabs) */}
+                <div className="p-4 rounded-2xl bg-[#081410] border border-[#1E382E] space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <label className="text-xs font-bold text-emerald-400 uppercase tracking-wider block">
+                        Tab Variasi Risk &amp; Modal ({reportTabs.length} Tab)
+                      </label>
+                      <p className="text-[11px] text-gray-400">
+                        Kelola tab profil risiko &amp; modal beserta 3 screenshot MT5 di setiap tab.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleAddReportTab}
+                      className="px-3 py-1.5 rounded-lg bg-[#10B981]/15 hover:bg-[#10B981]/25 border border-[#10B981]/40 text-[#10B981] text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Tambah Tab Risk/Modal</span>
+                    </button>
+                  </div>
+
+                  {reportTabs.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {reportTabs.map((rep, idx) => {
+                        const isSel = idx === selectedReportTabIdx;
+                        const hasFilled = Boolean(
+                          rep.netProfit ||
+                            rep.backtestImage ||
+                            (Array.isArray(rep.backtestImages) && rep.backtestImages.some((x) => Boolean(x?.src)))
+                        );
+                        return (
+                          <button
+                            key={rep.id || idx}
+                            type="button"
+                            onClick={() => setSelectedReportTabIdx(idx)}
+                            className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                              isSel
+                                ? 'bg-[#0B241A] border-[#10B981] text-[#10B981]'
+                                : 'bg-[#0D1B16] border-[#1E382E] text-gray-300 hover:text-white'
+                            }`}
+                          >
+                            <span className={`w-1.5 h-1.5 rounded-full ${hasFilled ? 'bg-[#10B981]' : 'bg-gray-500'}`} />
+                            <span>{rep.shortLabel || rep.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {activeReportTab && (
+                    <div className="pt-3 border-t border-[#1E382E] space-y-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-white">
+                          Edit Tab: {activeReportTab.label}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveReportTab(selectedReportTabIdx)}
+                          className="px-2.5 py-1 rounded-lg bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                          <span>Hapus Tab Ini</span>
+                        </button>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Nama Tab Lengkap</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.label || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'label', e.target.value)}
+                            placeholder="Risk 5-6% • Modal $300"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Label Pendek Tombol Tab</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.shortLabel || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'shortLabel', e.target.value)}
+                            placeholder="Risk 5-6% • $300"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-white"
+                          />
+                        </div>
+                      </div>
+
+                      {/* 3 Screenshot Upload Slots per Tab */}
+                      <div className="space-y-2.5">
+                        <label className="block text-[11px] font-bold text-gray-300 uppercase tracking-wider">
+                          3 Bukti Screenshot MT5 untuk Tab Ini
+                        </label>
+                        <div className="grid grid-cols-1 gap-2.5">
+                          {DEFAULT_GALLERY_SLOTS.map((slotDef, imgIdx) => {
+                            const currentSrc = activeReportTab.backtestImages?.[imgIdx]?.src || '';
+                            const currentLabel = activeReportTab.backtestImages?.[imgIdx]?.label || slotDef.label;
+                            return (
+                              <div key={imgIdx} className="p-2.5 rounded-xl bg-[#0D1B16] border border-[#1E382E] flex flex-col sm:flex-row items-center gap-3">
+                                <div className="w-24 h-16 shrink-0 rounded-lg bg-[#081410] border border-[#1E382E] overflow-hidden flex items-center justify-center">
+                                  {currentSrc ? (
+                                    <img src={currentSrc} alt={currentLabel} className="w-full h-full object-cover" />
+                                  ) : (
+                                    <ImageIcon className="w-5 h-5 text-gray-500" />
+                                  )}
+                                </div>
+                                <div className="flex-1 w-full space-y-1.5">
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="text-[11px] font-bold text-emerald-400">
+                                      {imgIdx + 1}. {currentLabel}
+                                    </span>
+                                    <div className="flex items-center gap-1.5">
+                                      <label className="cursor-pointer bg-[#081410] hover:bg-[#13271F] border border-[#1E382E] hover:border-[#10B981]/50 text-[11px] font-semibold px-2.5 py-1 rounded-lg inline-flex items-center gap-1.5 text-white">
+                                        <Upload className="w-3 h-3 text-emerald-400" />
+                                        <span>Upload Gambar</span>
+                                        <input
+                                          type="file"
+                                          accept="image/*"
+                                          onChange={(e) => handleReportImageUpload(selectedReportTabIdx, imgIdx, e)}
+                                          className="hidden"
+                                        />
+                                      </label>
+                                      {currentSrc && (
+                                        <button
+                                          type="button"
+                                          onClick={() => handleReportImageChange(selectedReportTabIdx, imgIdx, '')}
+                                          className="px-2 py-1 rounded-lg bg-red-500/10 text-red-400 text-[11px] hover:bg-red-500/20 cursor-pointer"
+                                        >
+                                          Hapus
+                                        </button>
+                                      )}
+                                    </div>
+                                  </div>
+                                  <input
+                                    type="text"
+                                    value={currentSrc}
+                                    onChange={(e) => handleReportImageChange(selectedReportTabIdx, imgIdx, e.target.value)}
+                                    placeholder={`URL / Path gambar ${currentLabel}...`}
+                                    className="w-full bg-[#081410] border border-[#1E382E] rounded-lg px-2.5 py-1 text-[11px] text-white"
+                                  />
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Tab Metrics Grid */}
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Modal Awal</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.initialDeposit || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'initialDeposit', e.target.value)}
+                            placeholder="$300.00"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Total Net Profit</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.netProfit || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'netProfit', e.target.value)}
+                            placeholder="$..."
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-emerald-400 font-bold"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Balance DD Max</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.maxDrawdown || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'maxDrawdown', e.target.value)}
+                            placeholder="5.5% ($...)"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-amber-400 font-bold"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Equity DD Max</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.equityDrawdown || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'equityDrawdown', e.target.value)}
+                            placeholder="6.28% ($...)"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-amber-400"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Profit Factor</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.profitFactor || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'profitFactor', e.target.value)}
+                            placeholder="2.21"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Win Rate</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.winRate || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'winRate', e.target.value)}
+                            placeholder="79.44%"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Win / Loss Trades</label>
+                          <div className="flex gap-1">
+                            <input
+                              type="text"
+                              value={activeReportTab.winCount || ''}
+                              onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'winCount', e.target.value)}
+                              placeholder="367 Wins"
+                              className="w-1/2 bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-[11px] text-white"
+                            />
+                            <input
+                              type="text"
+                              value={activeReportTab.lossCount || ''}
+                              onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'lossCount', e.target.value)}
+                              placeholder="95 Losses"
+                              className="w-1/2 bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-[11px] text-red-400"
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Total Transaksi</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.totalTrades || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'totalTrades', e.target.value)}
+                            placeholder="462 trades"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Recovery Factor</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.recoveryFactor || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'recoveryFactor', e.target.value)}
+                            placeholder="12.82"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Sharpe Ratio</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.sharpeRatio || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'sharpeRatio', e.target.value)}
+                            placeholder="8.07"
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Gross Profit</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.grossProfit || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'grossProfit', e.target.value)}
+                            placeholder="$..."
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-emerald-400"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] text-gray-400 mb-1">Gross Loss</label>
+                          <input
+                            type="text"
+                            value={activeReportTab.grossLoss || ''}
+                            onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'grossLoss', e.target.value)}
+                            placeholder="-$..."
+                            className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-lg p-2 text-xs text-red-400"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] text-gray-400 mb-1">Catatan Tab Ini</label>
+                        <textarea
+                          rows="2"
+                          value={activeReportTab.notes || ''}
+                          onChange={(e) => handleReportFieldChange(selectedReportTabIdx, 'notes', e.target.value)}
+                          placeholder="Keterangan profil risk & hasil pengujian untuk tab ini..."
+                          className="w-full bg-[#0D1B16] border border-[#1E382E] rounded-xl p-2.5 text-xs text-white outline-none"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Single-report fallback fields (shown when no preset tabs exist) */}
+                {reportTabs.length === 0 && (
+                  <>
                 
                 {/* Backtest Image Upload / URL */}
                 <div className="p-4 rounded-2xl bg-[#081410] border border-[#1E382E] space-y-3">
@@ -653,6 +1085,8 @@ export const ProductFormModal = ({ isOpen, onClose, onSave, productToEdit }) => 
                     className="w-full bg-[#081410] border border-[#1E382E] rounded-xl p-3 text-xs text-white outline-none"
                   />
                 </div>
+                  </>
+                )}
 
               </div>
             )}

@@ -12,6 +12,10 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
     setSelectedImageIdx(0);
   }, [product?.id, initialReportIndex, isOpen]);
 
+  useEffect(() => {
+    setSelectedImageIdx(0);
+  }, [selectedReportIdx]);
+
   if (!isOpen || !product) return null;
 
   const baseDetails = product.backtestDetails || {
@@ -28,18 +32,39 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
 
   const reports = Array.isArray(baseDetails.reports) ? baseDetails.reports : [];
   const activeReport = reports[selectedReportIdx] || reports[0] || null;
-  const details = activeReport ? { ...baseDetails, ...activeReport } : baseDetails;
-  const defaultPreview = details.backtestImage || product.backtestImage || '/images/backtest-rgrowth.png';
-  const galleryImages =
+  const sharedMeta = {
+    period: baseDetails.period,
+    modelingQuality: baseDetails.modelingQuality,
+    modelingSubtitle: baseDetails.modelingSubtitle,
+    reportTitle: baseDetails.reportTitle,
+    modalTitle: baseDetails.modalTitle,
+    buttonLabel: baseDetails.buttonLabel,
+    mql5Url: baseDetails.mql5Url,
+  };
+  const details = activeReport ? { ...sharedMeta, ...activeReport } : baseDetails;
+  const rawGallery =
     Array.isArray(details.backtestImages) && details.backtestImages.length > 0
-      ? details.backtestImages.map((item, i) =>
-          typeof item === 'string'
-            ? { src: item, label: `Tampilan ${i + 1}` }
-            : { src: item.src, label: item.label || `Tampilan ${i + 1}` }
-        )
-      : [{ src: defaultPreview, label: 'Laporan' }];
-  const activeImage = galleryImages[selectedImageIdx] || galleryImages[0];
-  const previewImage = activeImage?.src || defaultPreview;
+      ? details.backtestImages
+          .map((item, i) =>
+            typeof item === 'string'
+              ? { src: item, label: `Tampilan ${i + 1}` }
+              : { src: item?.src || '', label: item?.label || `Tampilan ${i + 1}` }
+          )
+          .filter((item) => Boolean(item.src))
+      : [];
+  const fallbackImage = details.backtestImage || (!activeReport ? product.backtestImage : '') || '';
+  const galleryImages =
+    rawGallery.length > 0
+      ? rawGallery
+      : fallbackImage
+        ? [{ src: fallbackImage, label: 'Laporan' }]
+        : [];
+  const hasReportContent =
+    !activeReport ||
+    galleryImages.length > 0 ||
+    Boolean(details.netProfit || details.initialDeposit || details.profitFactor);
+  const activeImage = galleryImages[selectedImageIdx] || galleryImages[0] || null;
+  const previewImage = activeImage?.src || fallbackImage || '/images/backtest-rgrowth.png';
   const pageCount = details.pageCount || 114;
 
   const handleSewaClick = () => {
@@ -92,42 +117,52 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
           {/* Modal Body */}
           <div className="flex-1 p-5 sm:p-6 space-y-6 overflow-y-auto">
             
-            {/* Multi-Report Variant Switcher */}
+            {/* Multi-Report Risk & Modal Tabs */}
             {reports.length > 1 && (
-              <div className="p-3 rounded-xl bg-[#081410] border border-[#1E382E] space-y-2">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
-                  Pilih Variasi Risk & Modal (
-                  {reports.some((r) => Boolean(r.reportPdf))
-                    ? `${reports.length} Laporan PDF Resmi`
-                    : `${reports.length} Profil Backtest`}
-                  )
+              <div className="p-3 rounded-xl bg-[#081410] border border-[#1E382E] space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                    Pilih Profil Risk &amp; Modal ({reports.length} Tab)
+                  </span>
+                  {activeReport?.label && (
+                    <span className="text-[11px] font-semibold text-emerald-400">
+                      Aktif: {activeReport.label}
+                    </span>
+                  )}
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {reports.map((rep, idx) => {
                     const isActive = idx === selectedReportIdx;
+                    const repHasData = Boolean(
+                      rep.netProfit ||
+                        rep.backtestImage ||
+                        (Array.isArray(rep.backtestImages) && rep.backtestImages.some((x) => Boolean(x?.src || (typeof x === 'string' && x))))
+                    );
                     return (
                       <button
                         key={rep.id || idx}
                         type="button"
                         onClick={() => setSelectedReportIdx(idx)}
-                        className={`text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                        className={`px-3 py-2 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2 ${
                           isActive
-                            ? 'bg-[#0B241A] border-[#10B981] shadow-[0_0_15px_rgba(16,185,129,0.2)]'
-                            : 'bg-[#0D1B16] border-[#1E382E] hover:border-[#10B981]/40'
+                            ? 'bg-[#0B241A] border-[#10B981] text-white shadow-[0_0_15px_rgba(16,185,129,0.2)]'
+                            : 'bg-[#0D1B16] border-[#1E382E] text-gray-300 hover:text-white hover:border-[#10B981]/40'
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className={`text-xs font-extrabold ${isActive ? 'text-[#10B981]' : 'text-white'}`}>
-                            {rep.label}
-                          </span>
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#081410] border border-[#1E382E] text-amber-400 font-bold">
-                            {rep.reportPdf
-                              ? `${rep.pageCount || 46} Hal PDF`
-                              : (rep.profitFactor ? `PF ${rep.profitFactor}` : 'Verified')}
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-gray-400">
-                          Net Profit: <span className="text-emerald-400 font-bold">{rep.netProfit}</span> &bull; DD: <span className="text-white font-semibold">{rep.maxDrawdown}</span>
+                        <span
+                          className={`w-2 h-2 rounded-full shrink-0 ${
+                            repHasData ? 'bg-[#10B981]' : 'bg-gray-500/60'
+                          }`}
+                        />
+                        <div className="leading-tight">
+                          <div className={`text-xs font-extrabold ${isActive ? 'text-[#10B981]' : 'text-white'}`}>
+                            {rep.shortLabel || rep.label}
+                          </div>
+                          <div className="text-[10px] text-gray-400">
+                            {repHasData
+                              ? `${rep.netProfit || ''}${rep.maxDrawdown ? ` • DD ${rep.maxDrawdown.split(' ')[0]}` : ''}`
+                              : 'Belum diisi'}
+                          </div>
                         </div>
                       </button>
                     );
@@ -136,7 +171,22 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
               </div>
             )}
 
+            {!hasReportContent ? (
+              <div className="p-8 rounded-2xl bg-[#081410] border border-dashed border-[#1E382E] text-center space-y-2.5">
+                <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#10B981]/10 border border-[#10B981]/30 text-[#10B981] mx-auto">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <h4 className="text-sm sm:text-base font-bold text-white">
+                  Data Backtest {activeReport?.label} Belum Diunggah
+                </h4>
+                <p className="text-xs text-gray-400 max-w-lg mx-auto leading-relaxed">
+                  Tab ini sudah disiapkan untuk menampilkan bukti Strategy Tester Report, Grafik Balance &amp; Equity, Statistik, serta rincian profit dan drawdown. Anda dapat mengisi data &amp; gambar melalui <strong className="text-emerald-400">Admin Dashboard</strong>.
+                </p>
+              </div>
+            ) : (
+              <>
             {/* Backtest Chart Image Preview */}
+            {galleryImages.length > 0 && (
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-gray-400">
                 <span className="font-semibold text-gray-300">
@@ -212,6 +262,7 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
 
               <p className="text-[11px] text-gray-500 text-center italic">Klik gambar utama untuk melihat resolusi penuh</p>
             </div>
+            )}
 
             {/* MQL5 Live Signal Banner (if available) */}
             {(product.mql5Url || details.mql5Url) && (
@@ -390,6 +441,8 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
                 {details.notes || 'Pengujian dilakukan dengan spread mengambang nyata dan fixed stop loss 2% per open posisi. Tidak menggunakan strategi berisiko seperti Martingale, Grid, atau Averaging tanpa batas.'}
               </div>
             </div>
+              </>
+            )}
 
           </div>
 
