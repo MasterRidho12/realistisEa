@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v19';
+const STORAGE_KEY = 'realistisea_data_v20';
 
 const RGROWTH_MONTHLY_PERFORMANCE = [
   { year: 2025, months: [16940, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ytd: 16940 },
@@ -466,7 +466,7 @@ export const DEFAULT_SETTINGS = {
   },
   contact: {
     whatsappNumber: '6287774229255',
-    waMessageTemplate: 'Halo Admin RealistisEA, saya tertarik untuk sewa {ea_name} dengan paket {price}. Mohon info aktivasi dan bantuan setup MT4.',
+    waMessageTemplate: 'Halo Admin RealistisEA, saya tertarik untuk sewa {ea_name} dengan paket {price}. Mohon info aktivasi dan bantuan setup {platform}.',
   },
   vps: {
     title: 'Layanan VPS Trading 24/7',
@@ -769,9 +769,17 @@ export const DataProvider = ({ children }) => {
     const phone = settings.contact?.whatsappNumber || '6287774229255';
     let text = settings.contact?.waMessageTemplate || 'Halo Admin RealistisEA, saya tertarik menyewa EA.';
     if (product) {
-      text = text.replace('{ea_name}', product.name).replace('{price}', product.rentalPrice || product.rental_price || '');
+      const platform = (product.platform || '').toUpperCase().includes('MT5') ? 'MT5' : 'MT4';
+      text = text
+        .replace('{ea_name}', product.name)
+        .replace('{price}', product.rentalPrice || product.rental_price || '')
+        .replace('{platform}', platform)
+        .replace(/\bsetup\s+MT4\b/i, `setup ${platform}`);
     } else {
-      text = text.replace('{ea_name}', 'EA RealistisEA').replace('{price}', 'Paket Pilihan');
+      text = text
+        .replace('{ea_name}', 'EA RealistisEA')
+        .replace('{price}', 'Paket Pilihan')
+        .replace('{platform}', 'MT4');
     }
     return `https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(text)}`;
   };
