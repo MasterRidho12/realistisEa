@@ -4,7 +4,21 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v18';
+const STORAGE_KEY = 'realistisea_data_v19';
+
+const RGROWTH_MONTHLY_PERFORMANCE = [
+  { year: 2025, months: [16940, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ytd: 16940 },
+  { year: 2024, months: [197290, 92950, 28310, 112530, 18210, 72290, 67120, 87150, 21590, 71900, 37440, 58080], ytd: 864860 },
+  { year: 2023, months: [107980, 62030, 95470, 46400, 77770, 30650, 7360, 76710, 14110, 101420, 168530, 48440], ytd: 836870 },
+  { year: 2022, months: [26698.23, 48427.04, 28062.56, 61518.85, 34459.14, 68607.57, 19310.31, 81991.33, 65111.99, 98681.31, 86756.85, 175150.75], ytd: 794775.93 },
+  { year: 2021, months: [38724.84, 15112.88, 15091.27, 18327.44, 24968.55, 9741.62, 30434.21, 20471.7, 32597.2, 27798.16, 23529.05, 35542.95], ytd: 292339.87 },
+  { year: 2020, months: [3936.83, 3217.97, 8372.47, 424.43, 12362.1, 6620.68, 15907.15, 11834.37, 18722.61, 10243.12, 18332.04, 15738.47], ytd: 125712.24 },
+  { year: 2019, months: [2297.81, 1390.31, 3390.51, 205.52, 3420.14, 4200.8, 2628.97, 5353.09, 7554.43, -4094.12, 1240.92, 1510.39], ytd: 29098.77 },
+  { year: 2018, months: [967.83, 1307.29, 1220.7, 2277.37, 7127.91, 5210.75, 3198.28, 2077.9, 1907.2, 2826.04, 1903.33, 1968.23], ytd: 31992.83 },
+  { year: 2017, months: [665.73, 1548.29, 1528.57, 1361.77, 1026.63, 977.89, 1612.34, 2250.76, 1639.02, 1761.05, 2812.48, 1301.98], ytd: 18486.51 },
+  { year: 2016, months: [201.37, 266.68, 474.42, 455.9, 682.16, 491.97, 884.91, 1127.57, 692.12, 1140.23, 387.6, 612.15], ytd: 7417.08 },
+  { year: 2015, months: [220.48, 158.49, 47.17, 165.13, 205.18, 197.48, 125.82, 293.4, 236.62, 355.96, 101.21, 278.19], ytd: 2385.13 },
+];
 
 const RD5_REPORTS = [
   {
@@ -256,6 +270,7 @@ export const DEFAULT_PRODUCTS = [
       sqn: '10.78 (Holy Grail)',
       reportPdf: '/reports/RGrowth_Tickstory_2015-2025.pdf',
       mql5Url: 'https://www.mql5.com/en/signals/2388343?source=Site+Signals+My',
+      monthlyPerformance: RGROWTH_MONTHLY_PERFORMANCE,
       notes: 'Laporan resmi pengujian Every-Tick 99.90% Tickstory dengan Quant Analyzer periode 2015-2025. Menghasilkan profit bersih $3.020.878,36 dari deposit $1.000 dengan drawdown terkontrol 5.69% dan win rate 96.64% (2.362 Win dari 2.444 Transaksi). Tanpa Martingale, Grid, atau Averaging.',
     },
     backtestDetails: {
@@ -281,6 +296,7 @@ export const DEFAULT_PRODUCTS = [
       sqn: '10.78 (Holy Grail)',
       reportPdf: '/reports/RGrowth_Tickstory_2015-2025.pdf',
       mql5Url: 'https://www.mql5.com/en/signals/2388343?source=Site+Signals+My',
+      monthlyPerformance: RGROWTH_MONTHLY_PERFORMANCE,
       notes: 'Laporan resmi pengujian Every-Tick 99.90% Tickstory dengan Quant Analyzer periode 2015-2025. Menghasilkan profit bersih $3.020.878,36 dari deposit $1.000 dengan drawdown terkontrol 5.69% dan win rate 96.64% (2.362 Win dari 2.444 Transaksi). Tanpa Martingale, Grid, atau Averaging.',
     },
     active: true,
