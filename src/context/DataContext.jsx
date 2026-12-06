@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v9';
+const STORAGE_KEY = 'realistisea_data_v10';
 
 // ─── Default / Seed Data ────────────────────────────────────────────────────
 export const DEFAULT_PRODUCTS = [
@@ -114,7 +114,7 @@ export const DEFAULT_PRODUCTS = [
     minDeposit: 'Mulai $300',
     platform: 'MT5 (H1)',
     features: [
-      'RD5 Gold Strategy (XAUUSD H1)',
+      'RD5 Gold Strategy (XAUUSD)',
       'Mendukung Modal Mulai $300',
       'Auto-Compounding Lot Management',
       'Backtest 100% Real Ticks (PF 2.21)',
@@ -123,6 +123,8 @@ export const DEFAULT_PRODUCTS = [
     backtest_image: '/images/backtest-rd5-gold-report.jpg',
     backtestImage: '/images/backtest-rd5-gold-report.jpg',
     backtest_details: {
+      buttonLabel: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
+      modalTitle: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
       period: '01.01.2025 - 30.11.2026 (H1)',
       initialDeposit: '$10,000.00',
       netProfit: '$43,180.36',
@@ -149,6 +151,8 @@ export const DEFAULT_PRODUCTS = [
       notes: 'EA RD5 GOLD diuji pada MT5 Strategy Tester dengan kualitas data 100% Real Ticks (167.628.735 ticks, 11.296 bars) pada akun PT. Trijaya Pratama Futures (Leverage 1:100). Dari modal awal $10,000.00 menghasilkan Total Net Profit $43,180.36 (+431.8%) dengan Balance Drawdown Maximal hanya 3.95% ($2,090.92), Equity Drawdown Maximal 6.28% ($3,367.78), Profit Factor 2.21, Recovery Factor 12.82, Sharpe Ratio 8.07, dan Win Rate 79.44% (367 Win dari 462 Transaksi).',
     },
     backtestDetails: {
+      buttonLabel: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
+      modalTitle: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
       period: '01.01.2025 - 30.11.2026 (H1)',
       initialDeposit: '$10,000.00',
       netProfit: '$43,180.36',

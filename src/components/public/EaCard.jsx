@@ -238,10 +238,10 @@ export const EaCard = ({ product, onOpenBacktest }) => {
           {hasBacktest && (
             <button
               onClick={() => onOpenBacktest(product)}
-              className="w-full flex items-center justify-center gap-2 bg-[#0D1B16] hover:bg-[#13271F] text-gray-200 hover:text-white border border-[#1E382E] hover:border-[#10B981]/50 font-semibold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all duration-200 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 bg-[#0D1B16] hover:bg-[#13271F] text-gray-200 hover:text-white border border-[#1E382E] hover:border-[#10B981]/50 font-semibold text-xs py-2.5 px-3 rounded-xl transition-all duration-200 cursor-pointer text-center leading-snug"
             >
-              <BarChart3 className="w-4 h-4 text-emerald-400" />
-              <span>Laporan Backtest</span>
+              <BarChart3 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span>{bd?.buttonLabel || product.backtestButtonLabel || 'Laporan Backtest'}</span>
             </button>
           )}
         </div>

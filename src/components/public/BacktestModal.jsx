@@ -63,7 +63,7 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-lg sm:text-xl font-bold text-white">
-                    Laporan Hasil Backtest Resmi
+                    {details.modalTitle || 'Laporan Hasil Backtest Resmi'}
                   </h3>
                   {product.badgeText && (
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border uppercase ${
