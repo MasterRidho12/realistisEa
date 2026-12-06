@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v14';
+const STORAGE_KEY = 'realistisea_data_v15';
 
 const RD5_REPORTS = [
   {
@@ -290,13 +290,14 @@ export const DEFAULT_PRODUCTS = [
       'RD5 Gold Strategy (XAUUSD)',
       'Mendukung Modal Mulai $300',
       'Auto-Compounding Lot Management',
-      'Backtest 100% Real Ticks (PF 2.21)',
+      'Backtest 100% Real Ticks',
     ],
     image: '/images/ea-rd5-gold.png',
     backtest_image: '/images/backtest-rd5-gold-report.jpg',
     backtestImage: '/images/backtest-rd5-gold-report.jpg',
     backtest_details: {
-      buttonLabel: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
+      buttonLabel: 'Laporan Backtest',
+      buttonSubLabel: 'PT Trijaya Pratama Futures (TPFx)',
       modalTitle: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
       showReportsOnCard: false,
       period: '01.01.2025 - 30.11.2026 (H1)',
@@ -326,7 +327,8 @@ export const DEFAULT_PRODUCTS = [
       reports: RD5_REPORTS,
     },
     backtestDetails: {
-      buttonLabel: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
+      buttonLabel: 'Laporan Backtest',
+      buttonSubLabel: 'PT Trijaya Pratama Futures (TPFx)',
       modalTitle: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
       showReportsOnCard: false,
       period: '01.01.2025 - 30.11.2026 (H1)',
