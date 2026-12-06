@@ -5,9 +5,11 @@ import { useData } from '../../context/DataContext';
 export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose }) => {
   const { getWhatsAppLink, trackWaClick } = useData();
   const [selectedReportIdx, setSelectedReportIdx] = useState(initialReportIndex);
+  const [selectedImageIdx, setSelectedImageIdx] = useState(0);
 
   useEffect(() => {
     setSelectedReportIdx(initialReportIndex || 0);
+    setSelectedImageIdx(0);
   }, [product?.id, initialReportIndex, isOpen]);
 
   if (!isOpen || !product) return null;
@@ -27,7 +29,17 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
   const reports = Array.isArray(baseDetails.reports) ? baseDetails.reports : [];
   const activeReport = reports[selectedReportIdx] || reports[0] || null;
   const details = activeReport ? { ...baseDetails, ...activeReport } : baseDetails;
-  const previewImage = details.backtestImage || product.backtestImage || '/images/backtest-rgrowth.png';
+  const defaultPreview = details.backtestImage || product.backtestImage || '/images/backtest-rgrowth.png';
+  const galleryImages =
+    Array.isArray(details.backtestImages) && details.backtestImages.length > 0
+      ? details.backtestImages.map((item, i) =>
+          typeof item === 'string'
+            ? { src: item, label: `Tampilan ${i + 1}` }
+            : { src: item.src, label: item.label || `Tampilan ${i + 1}` }
+        )
+      : [{ src: defaultPreview, label: 'Laporan' }];
+  const activeImage = galleryImages[selectedImageIdx] || galleryImages[0];
+  const previewImage = activeImage?.src || defaultPreview;
   const pageCount = details.pageCount || 114;
 
   const handleSewaClick = () => {
@@ -125,8 +137,8 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
             )}
 
             {/* Backtest Chart Image Preview */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs text-gray-400">
+            <div className="space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-gray-400">
                 <span className="font-semibold text-gray-300">
                   {details.reportTitle || 'Laporan Resmi Quant Analyzer & Kurva Ekuitas'}
                 </span>
@@ -134,18 +146,71 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
                   {details.modelingSubtitle || details.modelingQuality || 'Tickstory 99.9% Everytick Modeling'}
                 </span>
               </div>
+
+              {galleryImages.length > 1 && (
+                <div className="flex flex-wrap gap-2">
+                  {galleryImages.map((img, idx) => {
+                    const isSelected = idx === selectedImageIdx;
+                    return (
+                      <button
+                        key={img.src || idx}
+                        type="button"
+                        onClick={() => setSelectedImageIdx(idx)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#10B981]/20 border-[#10B981] text-[#10B981] shadow-[0_0_12px_rgba(16,185,129,0.2)]'
+                            : 'bg-[#081410] border-[#1E382E] text-gray-400 hover:text-white hover:border-[#10B981]/40'
+                        }`}
+                      >
+                        {idx + 1}. {img.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               <div className="w-full bg-[#081410] border border-[#1E382E] rounded-xl overflow-hidden p-2 shadow-inner">
                 <img
                   src={previewImage}
-                  alt={`Laporan Backtest ${product.name}`}
-                  className="w-full h-auto object-contain rounded-lg max-h-[420px] mx-auto cursor-zoom-in"
+                  alt={`Laporan Backtest ${product.name} - ${activeImage?.label || ''}`}
+                  className="w-full h-auto object-contain rounded-lg max-h-[440px] mx-auto cursor-zoom-in"
                   onClick={() => window.open(previewImage, '_blank')}
                   onError={(e) => {
                     e.target.src = '/images/backtest-rgrowth.png';
                   }}
                 />
               </div>
-              <p className="text-[11px] text-gray-500 text-center italic">Klik gambar untuk melihat resolusi penuh</p>
+
+              {galleryImages.length > 1 && (
+                <div className="grid grid-cols-3 gap-2.5">
+                  {galleryImages.map((img, idx) => {
+                    const isSelected = idx === selectedImageIdx;
+                    return (
+                      <button
+                        key={`thumb-${img.src || idx}`}
+                        type="button"
+                        onClick={() => setSelectedImageIdx(idx)}
+                        className={`group text-left rounded-xl overflow-hidden border p-1.5 bg-[#081410] transition-all cursor-pointer ${
+                          isSelected
+                            ? 'border-[#10B981] ring-1 ring-[#10B981]/50'
+                            : 'border-[#1E382E] opacity-75 hover:opacity-100 hover:border-[#10B981]/40'
+                        }`}
+                      >
+                        <img
+                          src={img.src}
+                          alt={img.label}
+                          className="w-full h-20 sm:h-24 object-cover rounded-lg mb-1.5"
+                        />
+                        <div className={`text-[10px] sm:text-[11px] font-semibold truncate px-0.5 ${isSelected ? 'text-[#10B981]' : 'text-gray-300'}`}>
+                          {img.label}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <p className="text-[11px] text-gray-500 text-center italic">Klik gambar utama untuk melihat resolusi penuh</p>
             </div>
 
             {/* MQL5 Live Signal Banner (if available) */}
