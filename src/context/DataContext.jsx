@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v12';
+const STORAGE_KEY = 'realistisea_data_v13';
 
 const RD5_REPORTS = [
   {
@@ -27,6 +27,8 @@ const RD5_REPORTS = [
     lossCount: '95 Losses (20.56%)',
     totalTrades: '462 trades',
     modelingQuality: '100% Real Ticks (MT5)',
+    pageCount: 10,
+    reportPdf: '/reports/RD5_GOLD_QA_Risk_3_Modal_10000.pdf',
     backtestImage: '/images/backtest-rd5-gold-report.jpg',
     backtestImages: [
       { src: '/images/backtest-rd5-gold-report.jpg', label: 'Strategy Tester Report' },
@@ -55,6 +57,8 @@ const RD5_REPORTS = [
     lossCount: '95 Losses (20.56%)',
     totalTrades: '462 trades',
     modelingQuality: '100% Real Ticks (MT5)',
+    pageCount: 10,
+    reportPdf: '/reports/RD5_GOLD_QA_Risk_5-6_Modal_300.pdf',
     backtestImage: '/images/backtest-rd5-5-6-300-report.jpg',
     backtestImages: [
       { src: '/images/backtest-rd5-5-6-300-report.jpg', label: 'Strategy Tester Report' },
@@ -83,6 +87,8 @@ const RD5_REPORTS = [
     lossCount: '95 Losses (20.56%)',
     totalTrades: '462 trades',
     modelingQuality: '100% Real Ticks (MT5)',
+    pageCount: 10,
+    reportPdf: '/reports/RD5_GOLD_QA_Risk_5-6_Modal_1000.pdf',
     backtestImage: '/images/backtest-rd5-5-6-1000-report.jpg',
     backtestImages: [
       { src: '/images/backtest-rd5-5-6-1000-report.jpg', label: 'Strategy Tester Report' },
@@ -111,6 +117,8 @@ const RD5_REPORTS = [
     lossCount: '95 Losses (20.56%)',
     totalTrades: '462 trades',
     modelingQuality: '100% Real Ticks (MT5)',
+    pageCount: 10,
+    reportPdf: '/reports/RD5_GOLD_QA_Risk_13-14_Modal_300.pdf',
     backtestImage: '/images/backtest-rd5-13-14-300-report.jpg',
     backtestImages: [
       { src: '/images/backtest-rd5-13-14-300-report.jpg', label: 'Strategy Tester Report' },
@@ -139,6 +147,8 @@ const RD5_REPORTS = [
     lossCount: '95 Losses (20.56%)',
     totalTrades: '462 trades',
     modelingQuality: '100% Real Ticks (MT5)',
+    pageCount: 10,
+    reportPdf: '/reports/RD5_GOLD_QA_Risk_13-14_Modal_1000.pdf',
     backtestImage: '/images/backtest-rd5-13-14-1000-report.jpg',
     backtestImages: [
       { src: '/images/backtest-rd5-13-14-1000-report.jpg', label: 'Strategy Tester Report' },
