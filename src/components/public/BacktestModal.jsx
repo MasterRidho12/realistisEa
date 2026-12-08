@@ -213,7 +213,7 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
               </div>
 
               {galleryImages.length > 1 && (
-                <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
+                <div className={`grid ${galleryImages.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} sm:flex sm:flex-wrap gap-1.5 sm:gap-2`}>
                   {galleryImages.map((img, idx) => {
                     const isSelected = idx === selectedImageIdx;
                     return (
@@ -247,7 +247,7 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
               </div>
 
               {galleryImages.length > 1 && (
-                <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
+                <div className={`grid ${galleryImages.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-1.5 sm:gap-2.5`}>
                   {galleryImages.map((img, idx) => {
                     const isSelected = idx === selectedImageIdx;
                     return (
