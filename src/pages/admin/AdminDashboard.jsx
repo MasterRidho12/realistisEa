@@ -181,8 +181,8 @@ export const AdminDashboard = () => {
         <div>
           {/* Sidebar Brand */}
           <div className="p-6 border-b border-[#1E382E] flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#0D1B16] border border-[#1E382E] flex items-center justify-center p-1 shadow-[0_0_12px_rgba(16,185,129,0.3)]">
-              <img src="/images/logo-icon.png" alt="Logo" className="w-full h-full object-contain" />
+            <div className="w-9 h-9 rounded-xl bg-[#052C19] border border-[#1E382E] flex items-center justify-center overflow-hidden shadow-[0_0_12px_rgba(16,185,129,0.3)]">
+              <img src="/images/logo-icon.png?v=2" alt="Logo" className="w-full h-full object-cover" />
             </div>
             <div>
               <span className="font-extrabold text-lg text-white block">

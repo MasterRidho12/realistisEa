@@ -4,7 +4,7 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 const DataContext = createContext();
 
 const AUTH_KEY = 'realistisea_admin_auth_v2';
-const STORAGE_KEY = 'realistisea_data_v23';
+const STORAGE_KEY = 'realistisea_data_v24';
 
 const RGROWTH_MONTHLY_PERFORMANCE = [
   { year: 2025, months: [16940, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], ytd: 16940 },
@@ -23,6 +23,7 @@ const RGROWTH_MONTHLY_PERFORMANCE = [
 const RD5_REPORTS = [
   {
     id: 'risk-3-10000',
+    broker: 'TPFx',
     label: 'Risk 3% • Modal $10,000',
     shortLabel: 'Risk 3% • $10,000',
     recommended: true,
@@ -62,6 +63,7 @@ const RD5_REPORTS = [
   },
   {
     id: 'risk-5-6-300',
+    broker: 'TPFx',
     label: 'Risk 5-6% • Modal $300',
     shortLabel: 'Risk 5-6% • $300',
     period: '01.01.2025 - 30.11.2026 (H1)',
@@ -100,6 +102,7 @@ const RD5_REPORTS = [
   },
   {
     id: 'risk-5-6-1000',
+    broker: 'TPFx',
     label: 'Risk 5-6% • Modal $1,000',
     shortLabel: 'Risk 5-6% • $1,000',
     period: '01.01.2025 - 30.11.2026 (H1)',
@@ -138,6 +141,7 @@ const RD5_REPORTS = [
   },
   {
     id: 'risk-13-14-300',
+    broker: 'TPFx',
     label: 'Risk 13-14% • Modal $300',
     shortLabel: 'Risk 13-14% • $300',
     period: '01.01.2025 - 30.11.2026 (H1)',
@@ -176,6 +180,7 @@ const RD5_REPORTS = [
   },
   {
     id: 'risk-13-14-1000',
+    broker: 'TPFx',
     label: 'Risk 13-14% • Modal $1,000',
     shortLabel: 'Risk 13-14% • $1,000',
     period: '01.01.2025 - 30.11.2026 (H1)',
@@ -214,8 +219,9 @@ const RD5_REPORTS = [
   },
   {
     id: 'tpfx-risk-4-1000-2020-2026',
-    label: 'TPFx (2020-2026) • Risk 4% • Modal $1,000',
-    shortLabel: 'TPFx 2020-26 • Risk 4% • $1,000',
+    broker: 'TPFx',
+    label: 'Risk 4% • Modal $1,000 (2020-2026)',
+    shortLabel: 'Risk 4% • $1,000 (2020-26)',
     modalTitle: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
     period: '02.01.2020 - 27.11.2026 (H1)',
     modelingSubtitle: '89% History Quality • 302.226.303 Ticks • XAUUSD.sv (2020-2026)',
@@ -263,8 +269,9 @@ const RD5_REPORTS = [
   },
   {
     id: 'fbs-risk-4-1000-2020-2026',
-    label: 'FBS (2020-2026) • Risk 4% • Modal $1,000',
-    shortLabel: 'FBS 2020-26 • Risk 4% • $1,000',
+    broker: 'FBS',
+    label: 'Risk 4% • Modal $1,000 (2020-2026)',
+    shortLabel: 'Risk 4% • $1,000 (2020-26)',
     modalTitle: 'Laporan Backtest FBS Markets Inc.',
     period: '02.01.2020 - 27.11.2026 (H1)',
     modelingSubtitle: '99% Real Ticks • 408.288.615 Ticks • Leverage 1:500 (2020-2026)',
@@ -434,8 +441,24 @@ export const DEFAULT_PRODUCTS = [
     backtestImage: '/images/backtest-rd5-gold-report.jpg',
     backtest_details: {
       buttonLabel: 'Laporan Backtest',
-      buttonSubLabel: 'TPFx & FBS (MT5 Real Ticks)',
+      buttonSubLabel: 'PT Trijaya Pratama Futures (TPFx)',
       modalTitle: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
+      backtestGroups: [
+        {
+          id: 'tpfx',
+          broker: 'TPFx',
+          buttonLabel: 'Laporan Backtest TPFx',
+          buttonSubLabel: 'PT Trijaya Pratama Futures (6 Profil)',
+          modalTitle: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
+        },
+        {
+          id: 'fbs',
+          broker: 'FBS',
+          buttonLabel: 'Laporan Backtest FBS',
+          buttonSubLabel: 'FBS Markets Inc. (2020–2026)',
+          modalTitle: 'Laporan Backtest FBS Markets Inc.',
+        },
+      ],
       showReportsOnCard: false,
       period: '01.01.2025 - 30.11.2026 (H1)',
       initialDeposit: '$10,000.00',
@@ -465,8 +488,24 @@ export const DEFAULT_PRODUCTS = [
     },
     backtestDetails: {
       buttonLabel: 'Laporan Backtest',
-      buttonSubLabel: 'TPFx & FBS (MT5 Real Ticks)',
+      buttonSubLabel: 'PT Trijaya Pratama Futures (TPFx)',
       modalTitle: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
+      backtestGroups: [
+        {
+          id: 'tpfx',
+          broker: 'TPFx',
+          buttonLabel: 'Laporan Backtest TPFx',
+          buttonSubLabel: 'PT Trijaya Pratama Futures (6 Profil)',
+          modalTitle: 'Laporan Backtest PT Trijaya Pratama Futures (TPFx)',
+        },
+        {
+          id: 'fbs',
+          broker: 'FBS',
+          buttonLabel: 'Laporan Backtest FBS',
+          buttonSubLabel: 'FBS Markets Inc. (2020–2026)',
+          modalTitle: 'Laporan Backtest FBS Markets Inc.',
+        },
+      ],
       showReportsOnCard: false,
       period: '01.01.2025 - 30.11.2026 (H1)',
       initialDeposit: '$10,000.00',

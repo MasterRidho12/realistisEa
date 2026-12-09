@@ -22,6 +22,7 @@ export const KatalogSection = () => {
   const categories = ['Semua', 'Breakout', 'Gold AI', 'Trend Following'];
 
   const [selectedReportIndex, setSelectedReportIndex] = useState(0);
+  const [selectedReportGroup, setSelectedReportGroup] = useState(null);
 
   const filteredProducts = selectedCategory === 'Semua'
     ? activeProducts
@@ -77,8 +78,9 @@ export const KatalogSection = () => {
               <EaCard
                 key={product.id}
                 product={product}
-                onOpenBacktest={(prod, reportIdx = 0) => {
+                onOpenBacktest={(prod, reportIdx = 0, reportGroup = null) => {
                   setSelectedReportIndex(reportIdx);
+                  setSelectedReportGroup(reportGroup);
                   setSelectedProductForBacktest(prod);
                 }}
               />
@@ -104,10 +106,12 @@ export const KatalogSection = () => {
       <BacktestModal
         product={selectedProductForBacktest}
         initialReportIndex={selectedReportIndex}
+        reportGroup={selectedReportGroup}
         isOpen={!!selectedProductForBacktest}
         onClose={() => {
           setSelectedProductForBacktest(null);
           setSelectedReportIndex(0);
+          setSelectedReportGroup(null);
         }}
       />
 

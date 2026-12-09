@@ -44,8 +44,8 @@ export const AdminLogin = ({ onLoginSuccess }) => {
         
         {/* Brand & Title */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-[#081410] border border-[#1E382E] flex items-center justify-center mx-auto mb-4 text-[#10B981] shadow-[0_0_25px_rgba(16,185,129,0.25)]">
-            <Shield className="w-8 h-8" />
+          <div className="w-16 h-16 rounded-2xl bg-[#052C19] border border-[#1E382E] flex items-center justify-center mx-auto mb-4 overflow-hidden shadow-[0_0_25px_rgba(16,185,129,0.25)]">
+            <img src="/images/logo-icon.png?v=2" alt="RealistisEA Logo" className="w-full h-full object-cover" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             Admin CMS Login

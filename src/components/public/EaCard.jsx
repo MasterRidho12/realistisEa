@@ -10,13 +10,15 @@ export const EaCard = ({ product, onOpenBacktest }) => {
   const reports = product.backtestDetails?.reports || product.backtest_details?.reports || [];
   const hasAnyPdf = reports.some((r) => Boolean(r.reportPdf));
   const bd = product.backtestDetails || product.backtest_details;
+  const backtestGroups = Array.isArray(bd?.backtestGroups) ? bd.backtestGroups : [];
   const hasBacktest = Boolean(
     product.backtestImage ||
       product.backtest_image ||
       bd?.netProfit ||
       bd?.reportPdf ||
       bd?.period ||
-      reports.length > 0
+      reports.length > 0 ||
+      backtestGroups.length > 0
   );
 
   const handleSewaClick = () => {
@@ -224,6 +226,37 @@ export const EaCard = ({ product, onOpenBacktest }) => {
             <MessageCircle className="w-4 h-4 text-emerald-400" />
             <span>Tanya Progres WA</span>
           </button>
+        </div>
+      ) : backtestGroups.length > 1 ? (
+        <div className="space-y-2.5 pt-3 border-t border-[#1E382E]">
+          <button
+            onClick={handleSewaClick}
+            className="w-full flex items-center justify-center gap-2 bg-[#10B981] hover:bg-[#059669] text-[#06100C] font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all duration-200 shadow-[0_0_15px_rgba(16,185,129,0.3)] hover:shadow-[0_0_20px_rgba(16,185,129,0.45)] cursor-pointer"
+          >
+            <MessageCircle className="w-4 h-4 fill-current" />
+            <span>Sewa Sekarang</span>
+          </button>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {backtestGroups.map((group) => (
+              <button
+                key={group.id}
+                type="button"
+                onClick={() => onOpenBacktest(product, 0, group)}
+                className="w-full flex items-center justify-center gap-2 bg-[#0D1B16] hover:bg-[#13271F] text-gray-200 hover:text-white border border-[#1E382E] hover:border-[#10B981]/50 font-semibold text-xs py-2.5 px-3 rounded-xl transition-all duration-200 cursor-pointer text-center"
+              >
+                <BarChart3 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span className="leading-tight block">
+                  <span className="block">{group.buttonLabel}</span>
+                  {group.buttonSubLabel && (
+                    <span className="block text-[10px] sm:text-[11px] font-medium text-emerald-400/90 mt-0.5">
+                      {group.buttonSubLabel}
+                    </span>
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       ) : (
         <div className={`grid grid-cols-1 ${hasBacktest ? 'sm:grid-cols-2 ' : ''}gap-3 pt-3 border-t border-[#1E382E]`}>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, CheckCircle2, TrendingUp, ShieldAlert, Award, FileText, MessageCircle, ExternalLink, Eye, Activity } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 
-export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose }) => {
+export const BacktestModal = ({ product, initialReportIndex = 0, reportGroup = null, isOpen, onClose }) => {
   const { getWhatsAppLink, trackWaClick } = useData();
   const [selectedReportIdx, setSelectedReportIdx] = useState(initialReportIndex);
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
@@ -10,7 +10,7 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
   useEffect(() => {
     setSelectedReportIdx(initialReportIndex || 0);
     setSelectedImageIdx(0);
-  }, [product?.id, initialReportIndex, isOpen]);
+  }, [product?.id, initialReportIndex, reportGroup?.id, isOpen]);
 
   useEffect(() => {
     setSelectedImageIdx(0);
@@ -30,15 +30,18 @@ export const BacktestModal = ({ product, initialReportIndex = 0, isOpen, onClose
     notes: 'Laporan resmi pengujian Every-Tick 99.90% Tickstory dengan Quant Analyzer periode 2015-2025.'
   };
 
-  const reports = Array.isArray(baseDetails.reports) ? baseDetails.reports : [];
+  const allReports = Array.isArray(baseDetails.reports) ? baseDetails.reports : [];
+  const reports = reportGroup?.broker
+    ? allReports.filter((rep) => (rep.broker || 'TPFx').toLowerCase() === reportGroup.broker.toLowerCase())
+    : allReports;
   const activeReport = reports[selectedReportIdx] || reports[0] || null;
   const sharedMeta = {
     period: baseDetails.period,
     modelingQuality: baseDetails.modelingQuality,
     modelingSubtitle: baseDetails.modelingSubtitle,
     reportTitle: baseDetails.reportTitle,
-    modalTitle: baseDetails.modalTitle,
-    buttonLabel: baseDetails.buttonLabel,
+    modalTitle: reportGroup?.modalTitle || baseDetails.modalTitle,
+    buttonLabel: reportGroup?.buttonLabel || baseDetails.buttonLabel,
     mql5Url: baseDetails.mql5Url,
   };
   const details = activeReport ? { ...sharedMeta, ...activeReport } : baseDetails;

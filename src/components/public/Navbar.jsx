@@ -35,11 +35,11 @@ export const Navbar = () => {
           
           {/* Logo Brand */}
           <a href="#" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-[#0D1B16] border border-[#1E382E] flex items-center justify-center p-1.5 shadow-[0_0_15px_rgba(16,185,129,0.2)] group-hover:border-[#10B981]/50 group-hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all">
+            <div className="w-10 h-10 rounded-xl bg-[#052C19] border border-[#1E382E] flex items-center justify-center overflow-hidden shadow-[0_0_15px_rgba(16,185,129,0.2)] group-hover:border-[#10B981]/50 group-hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all">
               <img 
-                src="/images/logo-icon.png" 
+                src="/images/logo-icon.png?v=2" 
                 alt="RealistisEA Logo" 
-                className="w-full h-full object-contain rounded-lg"
+                className="w-full h-full object-cover"
                 onError={(e) => {
                   e.target.style.display = 'none';
                   e.target.parentElement.innerHTML = `<span class="text-emerald-400 font-bold text-lg">R</span>`;
